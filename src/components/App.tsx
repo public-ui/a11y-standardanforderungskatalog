@@ -18,7 +18,10 @@ const scrollToTop = () => {
 		});
 	}, 500);
 	setTimeout(() => {
-		(document.querySelector('kol-details') as HTMLElement)?.focus();
+		// Wer schon per Tastatur unterwegs ist, soll seinen Fokus behalten.
+		if (document.activeElement === document.body) {
+			(document.querySelector('kol-details') as HTMLElement)?.focus();
+		}
 	}, 500);
 };
 
