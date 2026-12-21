@@ -32,6 +32,22 @@
 		outline: none;
 	}
 
+	/* Inline-Block ist der Standard, dadurch stünden mehrere Details nebeneinander. */
+	kol-details {
+		display: block;
+
+		/* Doppelte Trennlinie zwischen aufeinanderfolgenden Details vermeiden. */
+		+ kol-details {
+			margin-top: -1px;
+		}
+
+		/* Der Fokusrahmen darf nicht vom folgenden Details-Element überdeckt werden. */
+		&:focus-within {
+			position: relative;
+			z-index: 1;
+		}
+	}
+
 	/** not working with unocss **/
 	.list-none {
 		list-style-type: none;

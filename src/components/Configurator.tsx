@@ -35,10 +35,14 @@ export const Configurator: FC = () => {
 
 	return (
 		<>
-			<KolDetails _label={t('configurator.explanations')} _open={showExplanations} _on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}>
+			<KolDetails
+				className="mb-4"
+				_label={t('configurator.explanations')}
+				_open={showExplanations}
+				_on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}
+			>
 				<Introduction />
 			</KolDetails>
-			<hr />
 			<KolHeading _label={t('configurator.headline')} _level={2}></KolHeading>
 			<KolForm
 				_requiredText={''}

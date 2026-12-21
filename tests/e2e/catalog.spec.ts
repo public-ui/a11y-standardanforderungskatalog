@@ -1,9 +1,31 @@
 import { expect, test } from '@playwright/test';
+import writeExcelFile from 'write-excel-file/node';
 
-import { createDemoCatalog } from '../../scripts/demoCatalog.mts';
+/** Der echte Katalog (config/katalog.xlsx) liegt nicht im Repository, daher wird er hier nachgebildet. */
+const createCatalog = () => {
+	const headers = [
+		'Nr.',
+		'Abschnitt',
+		'Titel der Anforderung',
+		'Anforderung',
+		'WCAG-Abschnitt',
+		'A, AA, AAA',
+		'Umsetzungshilfe(n)',
+		'Website / Web-Anw.',
+		'Dokumente',
+		'Basic',
+	];
+	const rows = [
+		['1', '9.1.1', 'Nur Web', 'Text mit [Link](https://example.org)', '1.1.1', 'A', 'Hilfe', 'EN 301 549 9.1.1.1', '', 'x'],
+		['2', '9.1.2', 'Web und Dokument', 'Zweite Anforderung', '1.2.1', 'AA', 'Hilfe', 'EN 301 549 9.1.2.1', 'EN 301 549 10.1.2.1', 'x'],
+		['3', '10.1.3', 'Nur Dokument', 'Dritte Anforderung', '1.3.1', 'A', 'Hilfe', '', 'EN 301 549 10.1.3.1', 'x'],
+	];
+	const data = [headers, ...rows].map((row) => row.map((value) => ({ value, type: String })));
+	return writeExcelFile(data, { sheet: 'DATEN' }).toBuffer();
+};
 
 test.beforeEach(async ({ page }) => {
-	const body = await createDemoCatalog();
+	const body = await createCatalog();
 	await page.route('**/config/katalog.xlsx', (route) => route.fulfill({ body }));
 	await page.goto('/');
 });
@@ -22,6 +44,13 @@ test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
 	await expect(icon('Website/Webanwendung')).toBeHidden();
 	await page.getByRole('checkbox', { name: 'Website/Webanwendung' }).check();
 	await expect(icon('Website/Webanwendung')).toBeVisible();
+});
+
+test('stellt aufeinanderfolgende Details untereinander dar', async ({ page }) => {
+	await page.getByText('Anwendungsbeispiele', { exact: true }).click();
+	const [first, second] = [/^Beispiel 1/, /^Beispiel 2/].map((name) => page.getByText(name));
+	await expect(second).toBeVisible();
+	await expect.poll(async () => (await second.boundingBox())!.y - (await first.boundingBox())!.y).toBeGreaterThan(20);
 });
 
 test('fokussiert nach dem Absenden den ersten Fehler und springt von dort zum Feld', async ({ page }) => {
