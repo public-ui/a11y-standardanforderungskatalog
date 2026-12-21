@@ -28,7 +28,7 @@ jobs:
       - uses: ./.github/actions/pnpm-setup
       # Beim Bauen laden: Der Server erlaubt keinen Abruf durch Browser von anderen Domains (kein CORS).
       - name: Download catalog
-        run: pnpm catalog
+        run: pnpm fetch:catalog
       - run: pnpm build
       - uses: actions/upload-artifact@v7
         with:

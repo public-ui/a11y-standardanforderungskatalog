@@ -32,10 +32,10 @@ Voraussetzungen: Node.js 24 und pnpm (Version siehe `packageManager` in der `pac
 
 ```bash
 pnpm install
-pnpm catalog  # aktuellen Katalog von kolibri.bund.de nach public/config laden
-pnpm start    # Entwicklungsserver
-pnpm build    # Build nach dist
-pnpm test:e2e # Browsertests, siehe tests/README.md
+pnpm fetch:catalog # aktuellen Katalog von kolibri.bund.de nach public/config laden
+pnpm start         # Entwicklungsserver
+pnpm build         # Build nach dist
+pnpm test:e2e      # Browsertests, siehe tests/README.md
 ```
 
 Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link steht als Kommentar am Pull Request. Sie enthält den aktuellen Katalog von kolibri.bund.de.
