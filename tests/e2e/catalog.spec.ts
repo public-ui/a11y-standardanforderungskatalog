@@ -88,6 +88,10 @@ test('filtert den Katalog, klappt Anforderungen auf und exportiert', async ({ pa
 	await page.getByRole('checkbox', { name: 'Alle ausgeklappt' }).click();
 	await expect(page.getByText('Zweite Anforderung')).toBeVisible();
 
+	// Ein Link im Fließtext darf die Zeile nicht höher machen als eine reine Textzeile (24px).
+	const paragraph = page.getByRole('paragraph').filter({ has: page.getByRole('link', { name: 'Link' }) });
+	await expect.poll(async () => (await paragraph.boundingBox())!.height).toBe(24);
+
 	for (const [name, extension] of [
 		['Als HTML-Dokument herunterladen', 'html'],
 		['Als CSV-Dokument herunterladen', 'csv'],
