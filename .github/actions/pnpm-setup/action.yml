@@ -1,0 +1,16 @@
+name: pnpm Setup
+description: Installiert pnpm, Node.js und die Abhängigkeiten
+runs:
+  using: composite
+  steps:
+    # Die pnpm-Version steht in package.json unter "packageManager".
+    - name: Install pnpm
+      uses: pnpm/action-setup@v6
+    - name: Use Node.js
+      uses: actions/setup-node@v6
+      with:
+        node-version: 24
+        cache: pnpm
+    - name: Install dependencies
+      run: pnpm install --frozen-lockfile
+      shell: bash

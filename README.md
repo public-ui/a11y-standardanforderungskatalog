@@ -26,6 +26,19 @@ Für die Maßnahmen der Dienstekonsolidierung wurde ein Standardanforderungskata
 
 Der Standardanforderungskatalog Barrierefreiheit steht als Webanwendung auf dem Portal Barrierefreiheit zur Verfügung. Der Zugriff erfolgt über den folgenden Link: [https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog](https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog)
 
+## Entwicklung
+
+Voraussetzungen: Node.js 24 und pnpm (Version siehe `packageManager` in der `package.json`).
+
+```bash
+pnpm install
+pnpm start    # Entwicklungsserver
+pnpm build    # Build nach dist
+pnpm test:e2e # Browsertests, siehe tests/README.md
+```
+
+Jeder Pull Request durchläuft Format, ESLint, Stylelint, Knip, Build, Browsertests, Audit und CodeQL. Abhängigkeiten aktualisiert Renovate (`renovate.json`): Minor- und Patch-Updates werden bei grüner Pipeline automatisch übernommen, Major-Updates erst nach Freigabe im Dependency Dashboard.
+
 ## Mitwirkung
 
 Wir laden Entwickler:innen, Designer:innen und Interessierte dazu ein, zur Verbesserung der Barrierefreiheit von IT-Lösungen für öffentliche Stellen des Bundes beizutragen. Wenn Sie Vorschläge haben oder Fehler finden, reichen Sie bitte entsprechende Issues oder Pull Requests ein.
