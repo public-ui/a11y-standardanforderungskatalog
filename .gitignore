@@ -21,6 +21,7 @@ npm-debug.log
 /test-results/
 *.zip
 /dist/
+/dist-pwa/
 
 # Cache
 .sass-cache

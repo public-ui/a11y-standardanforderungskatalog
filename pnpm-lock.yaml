@@ -47,9 +47,6 @@ importers:
       read-excel-file:
         specifier: 9.3.30
         version: 9.3.30
-      register-service-worker:
-        specifier: 1.7.2
-        version: 1.7.2
     devDependencies:
       '@commitlint/cli':
         specifier: 21.3.0
@@ -3552,9 +3549,6 @@ packages:
   regexpu-core@6.6.0:
     resolution: {integrity: sha512-GodY2m40pbFgnhR1Blr1uAJd1S0rmqeRA5tFxb4dwHb3bLoU7P+cOQzy30tqVMkY6AqGO7crQp4f1OxggfTlKQ==}
     engines: {node: '>=4'}
-
-  register-service-worker@1.7.2:
-    resolution: {integrity: sha512-CiD3ZSanZqcMPRhtfct5K9f7i3OLCcBBWsJjLh1gW9RO/nS94sVzY59iS+fgYBOBqaBpf4EzfqUF3j9IG+xo8A==}
 
   regjsgen@0.9.0:
     resolution: {integrity: sha512-pwLZFojXYxEAHCEolXbCHyNOzg/9aDFwdJsMLZOoodsozl6MvIIj75/g0tHk0yyxmu5Fc+1dusy/MyJC4VwD/g==}
@@ -7679,8 +7673,6 @@ snapshots:
       regjsparser: 1.0.2
       unicode-match-property-ecmascript: 2.0.0
       unicode-match-property-value-ecmascript: 2.2.1
-
-  register-service-worker@1.7.2: {}
 
   regjsgen@0.9.0: {}
 

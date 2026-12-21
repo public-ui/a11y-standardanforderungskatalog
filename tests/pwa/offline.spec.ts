@@ -1,7 +1,5 @@
 import { expect, test } from '@playwright/test';
 
-test.use({ serviceWorkers: 'allow' });
-
 test('startet nach dem ersten Besuch auch ohne Netz', async ({ context, page }) => {
 	await page.goto('/');
 	await page.evaluate(() => navigator.serviceWorker.ready);
