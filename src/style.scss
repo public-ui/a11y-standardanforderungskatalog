@@ -63,12 +63,6 @@
 		margin-left: -6px;
 	}
 
-	/* Die Anwendung nutzt die ganze Breite, Fließtext bleibt lesbar kurz. */
-	p,
-	li {
-		max-width: 80ch;
-	}
-
 	/* KoliBri-Marke wie auf formio.modevel.de */
 	.kolibri-brand {
 		align-items: center;
