@@ -110,7 +110,8 @@ test('richtet Checkboxen einer Zeile trotz unterschiedlich langer Hinweise aus',
 		['Mobile Anwendung (offen)', 'Mobile Anwendung (geschlossen)'],
 	]) {
 		const [left, right] = names.map((name) => page.getByRole('checkbox', { name, exact: true }));
-		expect((await left.boundingBox())!.y).toBe((await right.boundingBox())!.y);
+		// Wiederholt messen: Kurz nach dem Laden scrollt die Seite noch.
+		await expect.poll(async () => (await left.boundingBox())!.y - (await right.boundingBox())!.y).toBe(0);
 	}
 });
 
