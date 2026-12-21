@@ -5,13 +5,9 @@
 		<title>Standardanforderungskatalog für die Barrierefreiheit | BMI</title>
 		<meta name="description" content="Die Anwendung erstellt einen Anforderungskatalog zum Testen der Barrierefreiheit." />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="shortcut icon" type="image/x-icon" href="assets/kolibri.ico" />
-		<link rel="stylesheet" href="assets/bundes/style.css" />
-		<link rel="stylesheet" href="assets/codicons/codicon.css" />
-		<link rel="stylesheet" href="main.css" />
+		<link rel="shortcut icon" type="image/x-icon" href="/assets/kolibri.ico" />
 
 		<!-- PWA setup -->
-		<link rel="manifest" href="manifest.json" />
 		<meta name="mobile-web-app-capable" content="yes" />
 		<meta name="apple-mobile-web-app-capable" content="yes" />
 		<meta name="application-name" content="BMI StAB" />
@@ -21,15 +17,17 @@
 		<meta name="msapplication-navbutton-color" content="#fff" />
 		<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 		<meta name="msapplication-starturl" content="/bmi-afo-katalog/" />
-		<link rel="icon" sizes="128x128" href="assets/kolibri.png" />
-		<link rel="icon" type="image/x-icon" href="assets/kolibri.ico" />
-		<link rel="apple-touch-icon" sizes="128x128" href="assets/kolibri.png" />
+		<link rel="icon" sizes="128x128" href="/assets/kolibri.png" />
+		<link rel="icon" type="image/x-icon" href="/assets/kolibri.ico" />
+		<link rel="apple-touch-icon" sizes="128x128" href="/assets/kolibri.png" />
 
 		<meta name="robots" content="noindex" />
 	</head>
 	<body>
-		<div id="bmi-standardanforderungskatalog-app"></div>
-		<script async src="main.js"></script>
+		<main>
+			<div id="bmi-standardanforderungskatalog-app"></div>
+		</main>
+		<script type="module" src="/src/main.ts"></script>
 		<script>
 			var ua = window.navigator.userAgent;
 			if (ua.indexOf('MSIE ') > 0) {

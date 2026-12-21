@@ -8,7 +8,7 @@ export const Introduction: FC = () => {
 	const [showExamples, setShowExamples] = React.useState(false);
 
 	const { t } = useTranslation();
-	const texts: string[] = t('introduction', { returnObjects: true });
+	const texts = t('introduction', { returnObjects: true }) as string[];
 	if (!Array.isArray(texts)) {
 		return <></>;
 	}
@@ -19,13 +19,13 @@ export const Introduction: FC = () => {
 
 			<KolDetails _label={t('introExamples.title')} _open={showExamples} _on={{ onToggle: (_, o: boolean) => setShowExamples(o) }}>
 				<KolDetails _label={t('introExamples.example1.title')}>
-					<MdText textBlocks={t('introExamples.example1.content', { returnObjects: true })} />
+					<MdText textBlocks={t('introExamples.example1.content', { returnObjects: true }) as string[]} />
 				</KolDetails>
 				<KolDetails _label={t('introExamples.example2.title')}>
-					<MdText textBlocks={t('introExamples.example2.content', { returnObjects: true })} />
+					<MdText textBlocks={t('introExamples.example2.content', { returnObjects: true }) as string[]} />
 				</KolDetails>
 				<KolDetails _label={t('introExamples.example3.title')}>
-					<MdText textBlocks={t('introExamples.example3.content', { returnObjects: true })} />
+					<MdText textBlocks={t('introExamples.example3.content', { returnObjects: true }) as string[]} />
 				</KolDetails>
 			</KolDetails>
 		</div>

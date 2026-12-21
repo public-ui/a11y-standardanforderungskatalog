@@ -2,6 +2,7 @@
 *.feature
 *.sass
 *.scss
-# Playwright-Snapshots müssen byte-genau bleiben
+*.png
+
+# Playwright-Text-Snapshots müssen byte-genau bleiben
 tests/e2e/__snapshots__/**
-tests/e2e/__screenshots__/**

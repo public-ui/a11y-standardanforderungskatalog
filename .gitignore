@@ -17,6 +17,8 @@ npm-debug.log
 
 
 # Build and test tools
+/playwright-report/
+/test-results/
 *.zip
 /dist/
 
@@ -53,7 +55,5 @@ Thumbs.db
 
 .kolibri.migrate.json
 
-# Playwright
-/test-results/
-/playwright-report/
+# CSV-Export-Snapshots der Tests
 !/tests/e2e/__snapshots__/**/*.csv

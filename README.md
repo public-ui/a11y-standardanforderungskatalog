@@ -2,7 +2,7 @@
 
 Dieses Git Repository enthält Ressourcen und Informationen im Zusammenhang mit der Barrierefreiheit für die öffentlichen Stellen des Bundes, speziell bezogen auf die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) und die Europäische Norm EN 301 549.
 
-Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert. 
+Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert.
 
 ## Inhalte
 
@@ -25,6 +25,33 @@ Für die Maßnahmen der Dienstekonsolidierung wurde ein Standardanforderungskata
 ### 5. Webanwendung auf dem Portal Barrierefreiheit
 
 Der Standardanforderungskatalog Barrierefreiheit steht als Webanwendung auf dem Portal Barrierefreiheit zur Verfügung. Der Zugriff erfolgt über den folgenden Link: [https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog](https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog)
+
+## Entwicklung
+
+Voraussetzungen: Node.js 24 und pnpm (Version siehe `packageManager` in der `package.json`).
+
+```bash
+pnpm install
+pnpm fetch:catalog # aktuellen Katalog von kolibri.bund.de nach public/config laden
+pnpm start         # Entwicklungsserver
+pnpm build         # Build nach dist
+pnpm test:e2e      # Browsertests, siehe tests/README.md
+```
+
+Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link steht als Kommentar am Pull Request. Sie enthält den aktuellen Katalog von kolibri.bund.de.
+
+Jeder Pull Request durchläuft Format, ESLint, Stylelint, Knip, Build, Browsertests, Audit und CodeQL. Abhängigkeiten aktualisiert Renovate (`renovate.json`): Minor- und Patch-Updates werden bei grüner Pipeline automatisch übernommen, Major-Updates erst nach Freigabe im Dependency Dashboard.
+
+Der Build enthält nur, was die Anwendung verwendet: `vite/slim.ts` entfernt das Theme-CSS nicht genutzter KoliBri-Komponenten, nicht genutzte Icons und alle Schriftformate außer woff2. Der Bedarf wird bei jedem Build aus dem Code ermittelt.
+
+## Release
+
+1. `version` in der `package.json` erhöhen und nach `develop` mergen.
+2. Auf GitHub ein Release mit der Version als Tag veröffentlichen, zum Beispiel `2.0.0-beta.0`. Vorabversionen als „Pre-release“ markieren.
+
+Der Workflow `release.yml` baut die Anwendung und veröffentlicht sie als `@public-ui/standardanforderungskatalog` in GitHub Packages, Vorabversionen unter dem Tag `next`. Zum Herunterladen ist ein GitHub-Token mit `read:packages` nötig.
+
+Das Paket enthält den fertigen Build unter `dist`, aber keinen Katalog. Die Anwendung liest ihn beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
 
 ## Mitwirkung
 

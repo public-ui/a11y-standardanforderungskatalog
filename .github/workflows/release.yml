@@ -1,0 +1,45 @@
+name: Release
+
+# Ein veröffentlichtes GitHub-Release liefert den fertigen Build als Paket an GitHub Packages, nicht an npmjs.com.
+# Der Katalog (config/katalog.xlsx) ist nicht enthalten, er wird beim Ausliefern daneben gelegt.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check version
+        run: |
+          version=$(node -p "require('./package.json').version")
+          if [ "${TAG#v}" != "$version" ]; then
+            echo "::error::Das Tag $TAG passt nicht zur Version $version in der package.json."
+            exit 1
+          fi
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+      - uses: ./.github/actions/pnpm-setup
+      - run: pnpm build
+      # Der Build enthält alles Nötige, wer das Paket installiert, braucht keine weiteren Abhängigkeiten.
+      - name: Remove dependencies from package
+        run: npm pkg delete dependencies devDependencies scripts packageManager
+      - name: Publish to GitHub Packages
+        run: |
+          echo "//npm.pkg.github.com/:_authToken=\${NODE_AUTH_TOKEN}" > "$RUNNER_TEMP/npmrc"
+          npm publish --registry https://npm.pkg.github.com --tag "$DIST_TAG"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_CONFIG_USERCONFIG: ${{ runner.temp }}/npmrc
+          DIST_TAG: ${{ github.event.release.prerelease && 'next' || 'latest' }}

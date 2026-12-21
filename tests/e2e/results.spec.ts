@@ -67,13 +67,13 @@ test.describe('Ergebnisliste (Results)', () => {
 		test('Akkordeon ist zugeklappt und zeigt nach Klick Rechtsquelle, Kriterien, Beschreibung und Hilfen', async ({ app, page }) => {
 			await app.gotoResults(WEB_DOC_SW);
 			const item = app.resultItem('Fx-01 Nicht-Text-Inhalt');
-			const trigger = item.getByRole('button', { name: 'Fx-01 Nicht-Text-Inhalt' });
+			const trigger = app.trigger(item);
 
-			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+			await app.expectOpen(item, false);
 			await expect(item.getByText('Rechtsquelle')).toBeHidden();
 
 			await trigger.click();
-			await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+			await app.expectOpen(item, true);
 
 			for (const heading of [
 				'Rechtsquelle',
@@ -114,14 +114,14 @@ test.describe('Ergebnisliste (Results)', () => {
 			await expect(item.getByRole('link', { name: /BIK BITV-Test/ })).toHaveAttribute('href', 'https://bitvtest.de');
 
 			await trigger.click();
-			await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+			await app.expectOpen(item, false);
 			await expect(page.getByText('Bilder mit Alternativtext')).toBeHidden();
 		});
 
 		test('Anmerkungen je Abschnitt erscheinen nur für gewählte Arten mit passendem Kapitel', async ({ app }) => {
 			await app.gotoResults({ kinds: ['web-site'], props: ['basics'] });
 			const item = app.resultItem('Fx-01 Nicht-Text-Inhalt');
-			await item.getByRole('button', { name: 'Fx-01 Nicht-Text-Inhalt' }).click();
+			await app.trigger(item).click();
 
 			await expect(item.getByRole('heading', { name: 'Anmerkungen Abschnitt 9' })).toBeVisible();
 			await expect(item.getByRole('heading', { name: 'Anmerkungen Abschnitt 10' })).toHaveCount(0);
@@ -132,21 +132,21 @@ test.describe('Ergebnisliste (Results)', () => {
 		test('gleiche Kapitel mehrerer Arten werden zusammengefasst', async ({ app }) => {
 			await app.gotoResults({ kinds: ['web-site', 'documents'], props: ['basics'] });
 			const item = app.resultItem('Fx-02 Kontrast (Minimum)');
-			await item.getByRole('button', { name: 'Fx-02 Kontrast (Minimum)' }).click();
+			await app.trigger(item).click();
 			await expect(item.getByRole('list').first().getByRole('listitem')).toHaveText(['EN 9.1.4.3 (Web, Dokument)', 'WCAG 1.4.3 (AA)']);
 		});
 
 		test('ohne gültige Konformitätsstufe entfällt die WCAG-Zeile', async ({ app }) => {
 			await app.gotoResults({ kinds: ['hardware'], props: ['basics'] });
 			const item = app.resultItem('Fx-07 Hardware-Bedienelemente');
-			await item.getByRole('button', { name: 'Fx-07 Hardware-Bedienelemente' }).click();
+			await app.trigger(item).click();
 			await expect(item.getByRole('list').first().getByRole('listitem')).toHaveText(['EN 8.4.1 (Hardware)']);
 		});
 
 		test('Zeile ohne Anforderungstext wird ohne Beschreibung angezeigt (Ist-Verhalten)', async ({ app }) => {
 			await app.gotoResults({ kinds: ['web-site'], props: ['basics'] });
 			const item = app.resultItem('Fx-13 Ohne Anforderungstext');
-			await item.getByRole('button', { name: 'Fx-13 Ohne Anforderungstext' }).click();
+			await app.trigger(item).click();
 			await expect(item.getByRole('heading', { name: 'Rechtsquelle' })).toBeVisible();
 			await expect(item.getByRole('heading', { name: 'Anforderungsbeschreibung' })).toHaveCount(0);
 		});
@@ -154,11 +154,11 @@ test.describe('Ergebnisliste (Results)', () => {
 		test('Auswahlkriterien listen alle mit „x" markierten Eigenschaften (unabhängig von Groß-/Kleinschreibung)', async ({ app }) => {
 			await app.gotoResults({ kinds: ['documents'], props: ['basics', 'informativ'] });
 			const item = app.resultItem('Fx-12 Dokumenttitel');
-			await item.getByRole('button', { name: 'Fx-12 Dokumenttitel' }).click();
+			await app.trigger(item).click();
 			await expect(item.getByRole('list').nth(1).getByRole('listitem')).toHaveText(['Basisfunktionalität', 'Informativ']);
 
 			const contrast = app.resultItem('Fx-02 Kontrast (Minimum)');
-			await contrast.getByRole('button', { name: 'Fx-02 Kontrast (Minimum)' }).click();
+			await app.trigger(contrast).click();
 			await expect(contrast.getByRole('list').nth(1).getByRole('listitem')).toHaveText(['Basisfunktionalität']);
 		});
 	});
@@ -166,37 +166,28 @@ test.describe('Ergebnisliste (Results)', () => {
 	test.describe('„Alle ausgeklappt"', () => {
 		test('klappt alle auf und wieder zu', async ({ app }) => {
 			await app.gotoResults(WEB_DOC_SW);
-			const triggers = app.resultItems.getByRole('button');
-			await expect(triggers).toHaveCount(3);
+			await expect(app.resultItems).toHaveCount(3);
 			await expect(app.expandAllToggle).not.toBeChecked();
 
-			await app.expandAllButton.click();
-			await expect(app.expandAllToggle).toBeChecked();
-			for (const trigger of await triggers.all()) {
-				await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-			}
+			await app.expandAll();
 
-			await app.expandAllButton.click();
+			await app.expandAllToggle.click();
 			await expect(app.expandAllToggle).not.toBeChecked();
-			for (const trigger of await triggers.all()) {
-				await expect(trigger).toHaveAttribute('aria-expanded', 'false');
+			for (const item of await app.resultItems.all()) {
+				await app.expectOpen(item, false);
 			}
 		});
 
 		test('ist teilweise gesetzt, wenn nur einzelne Einträge offen sind, und klappt dann alle auf', async ({ app }) => {
 			await app.gotoResults(WEB_DOC_SW);
-			await app.resultItem('Fx-02 Kontrast (Minimum)').getByRole('button').click();
+			await app.trigger(app.resultItem('Fx-02 Kontrast (Minimum)')).click();
 			await expect(app.expandAllToggle).toBeChecked({ indeterminate: true });
 
-			await app.expandAllButton.click();
-			await expect(app.expandAllToggle).toBeChecked();
-			for (const trigger of await app.resultItems.getByRole('button').all()) {
-				await expect(trigger).toHaveAttribute('aria-expanded', 'true');
-			}
+			await app.expandAll();
 
 			// Alle einzeln zuklappen → Schalter wieder aus.
-			for (const trigger of await app.resultItems.getByRole('button').all()) {
-				await trigger.click();
+			for (const item of await app.resultItems.all()) {
+				await app.trigger(item).click();
 			}
 			await expect(app.expandAllToggle).not.toBeChecked();
 		});

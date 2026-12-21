@@ -1,19 +1,21 @@
 - heading "Standardanforderungskatalog" [level=1]
 - group:
-  - text: Erläuterungen
-  - paragraph: "Für die Umsetzung von digitaler Barrierefreiheit existieren verschiedene Regelwerke: die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0), die Europäische Norm EN 301 549 und die Web Content Accessibility Guidelines (WCAG) 2.1 des World Wide Web Konsortiums. Diese enthalten eine Vielzahl detaillierter Anforderungen an die Barrierefreiheit von IT-Lösungen, welche vollständig im Standardanforderungskatalog abgebildet sind."
-  - paragraph: "In der Praxis ist es notwendig, aus der Vielzahl der Barrierefreiheitsanforderungen diejenigen zu identifizieren, die auf die spezifische IT-Lösung zutreffen. Der Standardanforderungskatalog dient dafür als Werkzeug: Er bietet eine valide Vorauswahl der Barrierefreiheitsanforderungen."
-  - paragraph: "Der Standardanforderungskatalog lässt sich in folgenden Schritten nutzen:"
-  - list:
-    - listitem: Für die Erstellung einer Liste von Anforderungen für eine spezifische IT-Lösung geben Sie bitte zunächst an, um welche Art von IT-Lösung es sich handelt. Sollte Ihre Ausschreibung ergebnisoffen sein, also eine Software- oder Web-Lösung in Betracht kommen, können Sie eine Mehrfachauswahl vornehmen.
-    - listitem: Geben Sie nun an, welche Anforderungen Sie sehen möchten. Dazu können Sie aus verschiedenen Filtermöglichkeiten wählen.
-    - listitem: Klicken Sie nach Auswahl der gewünschten Filter auf den Button „Anforderungskatalog erstellen“.
-    - listitem: Im Anschluss werden Ihnen alle für Ihre spezifische IT-Lösung relevanten Barrierefreiheitsanforderungen angezeigt. Sie haben die Möglichkeit, die Liste der Anforderungen als HTML- oder CSV-Datei herunterzuladen und weiter zu bearbeiten.
-  - paragraph: Bitte beachten Sie, dass der Standardanforderungskatalog – abweichend vom Portal Barrierefreiheit – keine geschlechtergerechte Sprache verwendet. Dies liegt daran, dass der Standardanforderungskatalog die Sprache der gesetzlichen Grundlage originalgetreu wiedergibt.
-  - paragraph: Wir möchten darauf hinweisen, dass der Katalog nicht rechtlich bindend ist. Er stellt ein von Experten entwickeltes Werkzeug dar, das die Identifikation und Umsetzung von Anforderungen an die Barrierefreiheit erleichtern soll.
-  - group: Anwendungsbeispiele
-- separator
+  - strong: Erläuterungen
+  - region "Erläuterungen":
+    - paragraph: "Für die Umsetzung von digitaler Barrierefreiheit existieren verschiedene Regelwerke: die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0), die Europäische Norm EN 301 549 und die Web Content Accessibility Guidelines (WCAG) 2.1 des World Wide Web Konsortiums. Diese enthalten eine Vielzahl detaillierter Anforderungen an die Barrierefreiheit von IT-Lösungen, welche vollständig im Standardanforderungskatalog abgebildet sind."
+    - paragraph: "In der Praxis ist es notwendig, aus der Vielzahl der Barrierefreiheitsanforderungen diejenigen zu identifizieren, die auf die spezifische IT-Lösung zutreffen. Der Standardanforderungskatalog dient dafür als Werkzeug: Er bietet eine valide Vorauswahl der Barrierefreiheitsanforderungen."
+    - paragraph: "Der Standardanforderungskatalog lässt sich in folgenden Schritten nutzen:"
+    - list:
+      - listitem: Für die Erstellung einer Liste von Anforderungen für eine spezifische IT-Lösung geben Sie bitte zunächst an, um welche Art von IT-Lösung es sich handelt. Sollte Ihre Ausschreibung ergebnisoffen sein, also eine Software- oder Web-Lösung in Betracht kommen, können Sie eine Mehrfachauswahl vornehmen.
+      - listitem: Geben Sie nun an, welche Anforderungen Sie sehen möchten. Dazu können Sie aus verschiedenen Filtermöglichkeiten wählen.
+      - listitem: Klicken Sie nach Auswahl der gewünschten Filter auf den Button „Anforderungskatalog erstellen“.
+      - listitem: Im Anschluss werden Ihnen alle für Ihre spezifische IT-Lösung relevanten Barrierefreiheitsanforderungen angezeigt. Sie haben die Möglichkeit, die Liste der Anforderungen als HTML- oder CSV-Datei herunterzuladen und weiter zu bearbeiten.
+    - paragraph: Bitte beachten Sie, dass der Standardanforderungskatalog – abweichend vom Portal Barrierefreiheit – keine geschlechtergerechte Sprache verwendet. Dies liegt daran, dass der Standardanforderungskatalog die Sprache der gesetzlichen Grundlage originalgetreu wiedergibt.
+    - paragraph: Wir möchten darauf hinweisen, dass der Katalog nicht rechtlich bindend ist. Er stellt ein von Experten entwickeltes Werkzeug dar, das die Identifikation und Umsetzung von Anforderungen an die Barrierefreiheit erleichtern soll.
+    - group:
+      - strong: Anwendungsbeispiele
 - heading "Auswahl" [level=2]
+- text: Fehler
 - heading "Hinweise zur Auswahl" [level=3]
 - paragraph: Bitte vervollständigen Sie Ihre Auswahl und klicken Sie anschließend erneut auf die Schaltfläche "Anforderungskatalog erstellen".
 - list:
@@ -24,48 +26,49 @@
     - link "Bitte wählen Sie mindestens eine Eigenschaft aus.":
       - /url: javascript:void(0);
 - heading "Welche Art der IT-Lösung wird entwickelt oder angeschafft?" [level=3]
-- text: Erläuterungen zur Auswahl anzeigen
 - checkbox "Erläuterungen zur Auswahl anzeigen"
+- text: Erläuterungen zur Auswahl anzeigen
 - group "Bitte wählen Sie mindestens eine der folgenden Arten aus.":
-  - text: Bitte wählen Sie mindestens eine der folgenden Arten aus. Website/Webanwendung
+  - text: Bitte wählen Sie mindestens eine der folgenden Arten aus.
   - checkbox "Website/Webanwendung"
-  - text: Dokument
+  - text: Website/Webanwendung
   - checkbox "Dokument"
-  - text: Software (offen)
+  - text: Dokument
   - checkbox "Software (offen)"
-  - text: Software (geschlossen)
+  - text: Software (offen)
   - checkbox "Software (geschlossen)"
-  - text: Mobile Anwendung (offen)
+  - text: Software (geschlossen)
   - checkbox "Mobile Anwendung (offen)"
-  - text: Mobile Anwendung (geschlossen)
+  - text: Mobile Anwendung (offen)
   - checkbox "Mobile Anwendung (geschlossen)"
-  - text: Hardware
+  - text: Mobile Anwendung (geschlossen)
   - checkbox "Hardware"
-  - text: Vermittlungs-/Notrufdienst
+  - text: Hardware
   - checkbox "Vermittlungs-/Notrufdienst"
+  - text: Vermittlungs-/Notrufdienst
 - heading "Welche der folgenden Eigenschaften treffen zu?" [level=3]
-- text: Erläuterungen zur Auswahl anzeigen
 - checkbox "Erläuterungen zur Auswahl anzeigen"
+- text: Erläuterungen zur Auswahl anzeigen
 - group "Bitte wählen Sie mindestens eine der folgenden Eigenschaften aus.":
   - text: Bitte wählen Sie mindestens eine der folgenden Eigenschaften aus.
   - heading "Funktionalitäten" [level=4]
-  - text: Basisfunktionalität
   - checkbox "Basisfunktionalität"
-  - text: Audio
+  - text: Basisfunktionalität
   - checkbox "Audio"
-  - text: Video
+  - text: Audio
   - checkbox "Video"
-  - text: Zweiwege-Sprachkommunikation
+  - text: Video
   - checkbox "Zweiwege-Sprachkommunikation"
-  - text: Echtzeittext (RTT)
+  - text: Zweiwege-Sprachkommunikation
   - checkbox "Echtzeittext (RTT)"
-  - text: Biometrie
+  - text: Echtzeittext (RTT)
   - checkbox "Biometrie"
-  - text: Autorenwerkzeug
+  - text: Biometrie
   - checkbox "Autorenwerkzeug"
+  - text: Autorenwerkzeug
   - heading "Zusätzliche Auswahlkriterien" [level=4]
-  - text: Informativ
   - checkbox "Informativ"
-  - text: Höchstmögliches Maß
+  - text: Informativ
   - checkbox "Höchstmögliches Maß"
+  - text: Höchstmögliches Maß
 - button "Anforderungskatalog erstellen"

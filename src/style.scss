@@ -1,13 +1,9 @@
 #bmi-standardanforderungskatalog-app {
-	--kolibri-border-radius: 0;
-	--kolibri-color-primary: #0077b6;
-	--kolibri-color-primary-variant: #0077b6;
-
 	* {
-		font-family: BundesSans Web;
+		font-family: 'Fira Sans', sans-serif;
 		hyphens: auto;
 		letter-spacing: inherit;
-		word-break: break-word;
+		overflow-wrap: anywhere;
 		word-spacing: inherit;
 	}
 
@@ -27,8 +23,8 @@
 
 	fieldset {
 		border: none;
-		margin: 1em 0 0 0;
-		padding: .5em 0 0 0;
+		margin: 1em 0 0;
+		padding: .5em 0 0;
 	}
 
 	kol-alert,
@@ -36,9 +32,65 @@
 		outline: none;
 	}
 
+	/* Inline-Block ist der Standard, dadurch stünden mehrere Details nebeneinander. */
+	kol-details {
+		display: block;
+
+		/* Doppelte Trennlinie zwischen aufeinanderfolgenden Details vermeiden. */
+		+ kol-details {
+			margin-top: -1px;
+		}
+
+		/* Der Fokusrahmen darf nicht vom folgenden Details-Element überdeckt werden. */
+		&:focus-within {
+			position: relative;
+			z-index: 1;
+		}
+	}
+
 	/** not working with unocss **/
 	.list-none {
 		list-style-type: none;
 	}
 
+	/* So viele Spalten, wie in die verfügbare Breite passen. */
+	.option-grid {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+
+		/* Das Kästchen (32px) sitzt mittig in seiner Klickfläche (44px): bündig zu den Überschriften ziehen. */
+		margin-left: -6px;
+	}
+
+	/* KoliBri-Marke wie auf formio.modevel.de */
+	.kolibri-brand {
+		align-items: center;
+		color: #131525;
+		display: inline-flex;
+		gap: 4px;
+		text-decoration: none;
+	}
+
+	.kolibri-brand-bird {
+		font-family: kolicons, sans-serif;
+		font-size: 20px;
+		line-height: 1;
+	}
+
+	.kolibri-brand-name {
+		font-size: 16px;
+		font-weight: 700;
+		letter-spacing: -.01em;
+		line-height: 24px;
+	}
+
+	.kolibri-brand-suffix {
+		color: #51577a;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: .14em;
+		line-height: 16px;
+		text-transform: uppercase;
+	}
 }

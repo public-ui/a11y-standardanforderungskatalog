@@ -1,4 +1,3 @@
-import fetch from 'node-fetch';
 import { parse } from 'node-html-parser';
 import fs from 'fs';
 
@@ -105,7 +104,7 @@ const startScript = async () => {
 		await Promise.all(
 			Object.keys(urlMap)
 				.map((x) => x as keyof typeof urlMap)
-				.map(readGlossaryForLetter)
+				.map(readGlossaryForLetter),
 		)
 	).flat();
 

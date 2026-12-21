@@ -1,63 +1,43 @@
 import { defineConfig, devices } from '@playwright/test';
 
-const PORT = Number(process.env.E2E_PORT ?? 4321);
-const BASE_URL = process.env.E2E_BASE_URL ?? `http://localhost:${PORT}`;
+import packageJson from './package.json' with { type: 'json' };
 
-/**
- * E2E-/Regressionstests für den Standardanforderungskatalog.
- *
- * - Getestet wird der Produktions-Build (dist/), ausgeliefert über einen minimalen statischen Server.
- *   `pnpm test:e2e` baut vorher; bei `E2E_BASE_URL` wird kein Server gestartet.
- * - Die Katalogdaten (config/katalog.xlsx) werden per Route-Interception aus einer
- *   deterministischen Fixture geliefert (tests/e2e/fixtures/katalog.ts).
- * - Snapshots: Text-/Export-/ARIA-Snapshots sind plattformunabhängig, Screenshots plattformabhängig.
- */
+const PORT = 4173;
+const DOCKER_PORT = 4174;
+/** Browser im Linux-Container: Schriften werden je Betriebssystem anders gezeichnet, die Bilder entsprechen so der CI. */
+const useDocker = !!process.env.PLAYWRIGHT_DOCKER;
+const version = packageJson.devDependencies['@playwright/test'];
+
 export default defineConfig({
-	testDir: './tests/e2e',
-	outputDir: './test-results',
+	testDir: 'tests/e2e',
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
-	retries: process.env.CI ? 1 : 0,
-	reporter: process.env.CI ? [['list'], ['html', { open: 'never' }]] : [['list']],
-	timeout: 30_000,
-	expect: {
-		timeout: 10_000,
-		toHaveScreenshot: {
-			animations: 'disabled',
-			caret: 'hide',
-			maxDiffPixelRatio: 0.002,
-			pathTemplate: '{testDir}/__screenshots__/{testFilePath}/{arg}-{projectName}-{platform}{ext}',
-		},
-	},
+	reporter: [['list'], ['html', { open: 'never' }]],
+	// Text-Snapshots (JSON, CSV, HTML, ARIA) je Testdatei, Screenshots gemeinsam unter __screenshots__.
 	snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}{ext}',
+	expect: { toHaveScreenshot: { pathTemplate: '{testDir}/__screenshots__/{arg}{ext}' } },
+	ignoreSnapshots: process.platform !== 'linux' && !useDocker,
 	use: {
-		baseURL: BASE_URL,
-		locale: 'de-DE',
-		timezoneId: 'Europe/Berlin',
-		serviceWorkers: 'block',
-		reducedMotion: 'reduce',
-		trace: 'off',
-		screenshot: 'only-on-failure',
+		baseURL: `http://localhost:${PORT}`,
+		trace: 'retain-on-failure',
+		connectOptions: useDocker ? { wsEndpoint: `ws://localhost:${DOCKER_PORT}/`, exposeNetwork: '<loopback>' } : undefined,
 	},
-	projects: [
+	projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
+	webServer: [
 		{
-			name: 'desktop',
-			use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 900 } },
+			command: `pnpm build && pnpm preview --port ${PORT} --strictPort`,
+			port: PORT,
+			reuseExistingServer: false,
 		},
-		{
-			// Mobile Darstellung: nur die visuellen Tests (Layout-Umbrüche, sm:-Breakpoints)
-			name: 'mobile',
-			use: { ...devices['Pixel 7'] },
-			grep: /@visual/,
-		},
+		...(useDocker
+			? [
+					{
+						command: `docker run --rm --init --ipc=host -p ${DOCKER_PORT}:${DOCKER_PORT} mcr.microsoft.com/playwright:v${version}-noble npx -y playwright@${version} run-server --port ${DOCKER_PORT} --host 0.0.0.0`,
+						url: `http://localhost:${DOCKER_PORT}/`,
+						timeout: 300_000,
+						gracefulShutdown: { signal: 'SIGTERM' as const, timeout: 10_000 },
+					},
+				]
+			: []),
 	],
-	webServer: process.env.E2E_BASE_URL
-		? undefined
-		: {
-				command: `node tests/e2e/support/serve-dist.mjs dist`,
-				env: { PORT: String(PORT) },
-				url: BASE_URL,
-				reuseExistingServer: !process.env.CI,
-				timeout: 30_000,
-			},
 });

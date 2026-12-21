@@ -5,13 +5,6 @@ import { buildKatalogXlsx } from '../fixtures/katalog';
 /** Fester Zeitpunkt für reproduzierbare Dateinamen (Export) und Screenshots. */
 const FIXED_NOW = new Date('2026-03-15T10:30:00+01:00');
 
-/**
- * Bekannte, bereits vor den Tests bestehende Ladefehler des Builds:
- * - assets/bundes/style.css wird in index.html referenziert, aber nicht ausgeliefert.
- * - sw.js (PWA) wird vom Build nicht erzeugt.
- */
-const KNOWN_FAILED_REQUESTS = [/\/assets\/bundes\/style\.css$/, /\/sw\.js$/];
-
 type Fixtures = {
 	/**
 	 * Laufzeitfehler der Seite (pageerror, console.error, HTTP-Fehler >= 400).
@@ -57,6 +50,10 @@ const gateUntilConfigLoaded = (page: Page) => {
 };
 
 export const test = base.extend<Fixtures, WorkerFixtures>({
+	locale: 'de-DE',
+	timezoneId: 'Europe/Berlin',
+	reducedMotion: 'reduce',
+
 	katalogXlsx: [
 		// eslint-disable-next-line no-empty-pattern -- Playwright verlangt die Objekt-Destrukturierung
 		async ({}, use) => {
@@ -91,7 +88,7 @@ export const test = base.extend<Fixtures, WorkerFixtures>({
 			});
 			page.on('response', (response) => {
 				const url = response.url();
-				if (response.status() >= 400 && !KNOWN_FAILED_REQUESTS.some((known) => known.test(url))) {
+				if (response.status() >= 400) {
 					errors.push(`HTTP ${response.status()}: ${url}`);
 				}
 			});
@@ -192,17 +189,12 @@ export class AppPage {
 		return this.page.getByRole('checkbox', { name: 'Alle ausgeklappt' });
 	}
 
-	/** Sichtbare Schaltfläche (variant="button") des „Alle ausgeklappt"-Schalters. */
-	public get expandAllButton(): Locator {
-		return this.page.locator('kol-input-checkbox[_label="Alle ausgeklappt"]');
-	}
-
-	/** Klickt „Alle ausgeklappt" und wartet, bis jeder Eintrag aufgeklappt gerendert ist. */
+	/** Klickt „Alle ausgeklappt" und wartet, bis jeder Eintrag aufgeklappt ist. */
 	public async expandAll() {
-		await this.expandAllButton.click();
+		await this.expandAllToggle.click();
 		await expect(this.expandAllToggle).toBeChecked();
-		for (const trigger of await this.resultItems.getByRole('button').all()) {
-			await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+		for (const item of await this.resultItems.all()) {
+			await this.expectOpen(item, true);
 		}
 	}
 
@@ -211,12 +203,21 @@ export class AppPage {
 	}
 
 	public resultItem(title: string): Locator {
-		return this.resultItems.filter({ has: this.page.getByRole('button', { name: title, exact: true }) });
+		return this.resultItems.filter({ has: this.page.getByRole('heading', { level: 3, name: title, exact: true }) });
+	}
+
+	/** Klickbare Kopfzeile eines Eintrags (KoliBri 5: natives <summary> im Shadow DOM). */
+	public trigger(item: Locator): Locator {
+		return item.locator('summary');
+	}
+
+	/** Auf-/Zugeklappt-Zustand eines Eintrags (KoliBri 5: Attribut `open` am nativen <details>). */
+	public async expectOpen(item: Locator, open: boolean) {
+		const details = item.locator('details');
+		await (open ? expect(details).toHaveAttribute('open') : expect(details).not.toHaveAttribute('open'));
 	}
 
 	public async resultTitles(): Promise<string[]> {
-		return this.resultItems.evaluateAll((items) =>
-			items.map((item) => item.getAttribute('_label') ?? (item as HTMLElement & { _label?: string })._label ?? ''),
-		);
+		return this.resultItems.evaluateAll((items) => items.map((item) => (item as HTMLElement & { _label?: string })._label ?? ''));
 	}
 }

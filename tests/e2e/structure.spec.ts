@@ -38,7 +38,7 @@ test.describe('Struktur (ARIA-Snapshots)', () => {
 		await app.gotoConfigurator();
 		await app.toggle('Basisfunktionalität');
 		await app.submitButton.click();
-		await expect(app.errorAlert).toBeFocused();
+		await expect(app.errorAlert.getByRole('link').first()).toBeFocused();
 		expect(await app.mainCard.ariaSnapshot()).toMatchSnapshot('configurator-errors.yml');
 	});
 
@@ -55,16 +55,13 @@ test.describe('Struktur (ARIA-Snapshots)', () => {
 
 	test('Footer', async ({ app, page }) => {
 		await app.gotoConfigurator();
-		await expect(page.locator('#bmi-standardanforderungskatalog-app > div > p')).toMatchAriaSnapshot(`
-			- paragraph:
-			  - img "Logo von KoliBri"
-			  - text: Technische Realisierung mit
-			  - link "KoliBri":
-			    - /url: https://public-ui.github.io
-			  - text: vom
-			  - link "ITZBund":
-			    - /url: https://itzbund.de
-			  - text: /Version \\d+\\.\\d+\\.\\d+/
+		await expect(page.locator('#bmi-standardanforderungskatalog-app footer')).toMatchAriaSnapshot(`
+			- link "KoliBri powered":
+			  - /url: https://public-ui.github.io
+			- text: Technische Realisierung vom
+			- link "ITZBund":
+			  - /url: https://itzbund.de
+			- text: /Version \\d+\\.\\d+\\.\\d+(-[\\w.]+)?/
 		`);
 	});
 });
@@ -93,7 +90,19 @@ test.describe('Fokus-Management', () => {
 				if (!el) {
 					return '';
 				}
-				const label = (el as HTMLInputElement).labels?.[0]?.textContent ?? el.getAttribute('aria-label') ?? el.textContent ?? '';
+				const root = el.getRootNode() as Document | ShadowRoot;
+				const labelledBy = (el.getAttribute('aria-labelledby') ?? '')
+					.split(/\s+/)
+					.map((id) => (id ? root.getElementById(id)?.textContent : '') ?? '')
+					.join(' ');
+				const label =
+					[
+						labelledBy,
+						// KoliBri 5: ein <label> um Symbol und Feld, ein zweites mit dem Text.
+						Array.from((el as HTMLInputElement).labels ?? [], (l) => l.textContent).join(' '),
+						el.getAttribute('aria-label'),
+						el.textContent,
+					].find((text) => text?.trim()) ?? '';
 				const type = el instanceof HTMLInputElement ? `input[${el.type}]` : el.tagName.toLowerCase();
 				return `${type}: ${label.replace(/\s+/g, ' ').trim()}`;
 			});

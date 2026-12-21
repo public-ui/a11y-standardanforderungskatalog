@@ -1,59 +1,54 @@
 # Tests
 
-## E2E- und Regressionstests (Playwright)
-
-Die Tests sichern das Verhalten des Standardanforderungskatalogs vor einem Refactoring ab. Sie laufen gegen den
-Produktions-Build (`dist/`), den ein minimaler statischer Server (`tests/e2e/support/serve-dist.mjs`) ausliefert.
+Ende-zu-Ende-Tests mit [Playwright](https://playwright.dev), Testfälle unter `tests/e2e`.
 
 ```bash
-pnpm test:e2e                  # baut und führt alle Tests aus
-pnpm exec playwright test      # ohne neuen Build (dist/ muss aktuell sein)
-pnpm test:e2e:update           # Snapshots nach einer gewollten Änderung neu schreiben
+pnpm exec playwright install chromium # einmalig
+pnpm test:e2e
 ```
 
-Gegen einen laufenden Server (z. B. `pnpm serve`) testen: `E2E_BASE_URL=http://localhost:8080 pnpm exec playwright test`.
+Der Testlauf baut die Anwendung und startet `vite preview` selbst.
 
-### Testdaten
+## Formular: Barrierefreiheit und Bildvergleich
 
-Die echte Katalog-Excel ist per `.gitignore` nicht im Repository. `config/katalog.xlsx` wird deshalb per
-Route-Interception aus einer deterministischen Fixture geliefert (`tests/e2e/fixtures/katalog.ts`). Sie bildet die
-Struktur der echten Datei nach (Blatt `DATEN`, Vorspann, Kopfzeile ab `Nr.`, Spalten gemäß `public/config/*.json`).
-Die 13 Zeilen `Fx-01` … `Fx-13` decken gezielt Filter- und Darstellungsfälle ab. Die Konfigurationsdateien
-(`public/config/*.json`) sind die echten.
+`form.spec.ts` prüft sechs Zustände des Formulars bei 1280, 768 und 320 Pixel Breite: Ausgangszustand, alles ausgewählt, mit Erläuterungen, Tastaturfokus und zwei Fehlerfälle. Jeder Zustand läuft durch [axe](https://github.com/dequelabs/axe-core) mit allen Regeln und wird mit einem Referenzbild unter `tests/e2e/__screenshots__` verglichen.
 
-Datum und Uhrzeit sind auf den 15.03.2026 fixiert (Dateinamen der Exporte, Screenshots).
+Schriften sehen je Betriebssystem anders aus. Der Bildvergleich läuft deshalb nur unter Linux, also in der CI, oder lokal mit Docker. `pnpm test:e2e` überspringt ihn auf macOS und Windows.
 
-### Aufbau
+```bash
+pnpm test:e2e:docker                    # mit Bildvergleich
+pnpm test:e2e:docker --update-snapshots # Referenzbilder nach gewollten Änderungen erneuern
+```
 
-| Datei                   | Inhalt                                                                                              |
-| ----------------------- | --------------------------------------------------------------------------------------------------- |
-| `configurator.spec.ts`  | Auswahlseite: Inhalte, Vorauswahl, Hinweise, Validierung, Query-Parameter, Sitzungsspeicher, Footer |
-| `results.spec.ts`       | Ergebnisliste: Filterregeln, Zusatzkriterien, Akkordeon-Inhalte, „Alle ausgeklappt", Navigation     |
-| `filter-matrix.spec.ts` | Golden Master der Filterlogik: angezeigte Titel je Kombination aus Art und Eigenschaft (JSON)       |
-| `export.spec.ts`        | CSV- und HTML-Export: Dateiname und kompletter Dateiinhalt als Snapshot                             |
-| `structure.spec.ts`     | ARIA-Snapshots der Seiten (Rollen, Namen, Texte), Fokus nach dem Laden, Tab-Reihenfolge             |
-| `visual.spec.ts`        | Screenshots (`@visual`), Desktop und Mobil                                                          |
-| `known-issues.spec.ts`  | Bekannte Fehler als `test.fail()`; bestehen erst nach dem Fix, dann `test.fail()` entfernen         |
+## Regressionstests mit Snapshots
 
-Jeder Test prüft zusätzlich automatisch, dass keine unerwarteten Laufzeitfehler auftreten (`pageerror`,
-`console.error`, HTTP-Status ≥ 400). Bewusst ausgenommen sind zwei schon vorher fehlende Dateien:
-`assets/bundes/style.css` und `sw.js`.
+Diese Tests sichern das fachliche Verhalten ab: Filterlogik, Exporte, Inhalte der Ergebnisliste, Struktur für
+Screenreader. Ändert eine Umstellung (z. B. KoliBri, Build) einen Snapshot, ist das ein Befund: erst prüfen, ob die
+Änderung gewollt ist, dann übernehmen.
 
-### Snapshots
+| Datei                   | Inhalt                                                                                                    |
+| ----------------------- | --------------------------------------------------------------------------------------------------------- |
+| `configurator.spec.ts`  | Auswahlseite: Inhalte, Vorauswahl, Hinweise, Validierung, Query-Parameter, Sitzungsspeicher, Footer       |
+| `results.spec.ts`       | Ergebnisliste: Filterregeln, Zusatzkriterien, Inhalte der Einträge, „Alle ausgeklappt“, Navigation        |
+| `filter-matrix.spec.ts` | Angezeigte Anforderungen je Kombination aus Art und Eigenschaft (JSON)                                    |
+| `export.spec.ts`        | CSV- und HTML-Export: Dateiname und kompletter Dateiinhalt                                                |
+| `structure.spec.ts`     | ARIA-Snapshots der Seiten, Fokus nach dem Laden, Tab-Reihenfolge                                          |
+| `visual.spec.ts`        | Ergebnisliste bei 1280, 768 und 320 Pixel Breite: axe und Bildvergleich, wie `form.spec.ts` beim Formular |
+| `known-issues.spec.ts`  | Bekannte Fehler als `test.fail()`; nach dem Fix meldet Playwright „unerwartet bestanden“                  |
 
-- `tests/e2e/__snapshots__/`: Text-, JSON-, CSV-, HTML- und ARIA-Snapshots. Plattformunabhängig.
-- `tests/e2e/__screenshots__/`: Screenshots. Plattformabhängig (Schriftglättung); die Referenzbilder wurden unter
-  Linux mit dem Chromium aus Playwright 1.63.0 erzeugt. Auf macOS/Windows nur die übrigen Tests ausführen:
-  `pnpm exec playwright test --grep-invert @visual`.
+- **Testdaten:** `tests/e2e/fixtures/katalog.ts` liefert eine Katalog-Excel mit 13 Zeilen `Fx-01` … `Fx-13`, die gezielt
+  Filter- und Darstellungsfälle abdecken. Die Konfiguration unter `public/config/*.json` ist die echte. Datum und
+  Uhrzeit stehen fest auf dem 15.03.2026 (Dateinamen der Exporte).
+- **Laufzeitfehler:** Jeder dieser Tests schlägt zusätzlich bei `pageerror`, `console.error` oder HTTP-Status ab 400 fehl.
+- **Snapshots:** Text, JSON, CSV, HTML und ARIA liegen unter `tests/e2e/__snapshots__/<Testdatei>/`, Bilder unter
+  `tests/e2e/__screenshots__/`. Neu schreiben: `pnpm test:e2e --update-snapshots` (Bilder nur unter Linux oder mit
+  `pnpm test:e2e:docker --update-snapshots`).
 
-Ändert ein Refactoring einen Snapshot, ist das ein Befund: erst prüfen, ob die Änderung gewollt ist, dann mit
-`pnpm test:e2e:update` übernehmen und den Diff der Snapshot-Dateien mit committen.
+### Bekannte Fehler
 
-### Bekannte Fehler (Ist-Verhalten, in den Tests festgehalten)
-
-- **Deep-Link auf `#/results` mit langsamer Konfiguration liefert eine leere Liste.** `createHashRouter` wird beim
-  Import von `src/components/App.tsx` erzeugt und startet den Loader, bevor `configurationService.init()` fertig
-  ist. Die Standard-Fixture liefert die Excel deshalb erst nach den beiden Konfigurationsdateien aus;
-  `known-issues.spec.ts` reproduziert den Fehler ohne diese Wartezeit.
-- **Zeilen ohne Anforderungstext werden importiert.** Leere Excel-Zellen kommen als `null` an, `validateTuple()`
-  prüft auf `''` (Fixture-Zeile `Fx-13`).
+- **Direkter Aufruf von `#/results` liefert eine leere Liste, wenn die Konfiguration langsamer lädt als die Excel.**
+  Der Router in `src/components/App.tsx` entsteht beim Laden des Moduls und startet das Laden der Ergebnisse, bevor
+  `configurationService.init()` fertig ist. Die übrigen Tests liefern die Excel deshalb erst nach den
+  Konfigurationsdateien aus; `known-issues.spec.ts` zeigt den Fehler ohne diese Wartezeit.
+- **Zeilen ohne Anforderungstext werden importiert.** Leere Excel-Zellen kommen als `null` an, `validateTuple()` prüft
+  auf `''` (Zeile `Fx-13`).

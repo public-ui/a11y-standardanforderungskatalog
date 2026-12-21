@@ -35,10 +35,14 @@ export const Configurator: FC = () => {
 
 	return (
 		<>
-			<KolDetails _label={t('configurator.explanations')} _open={showExplanations} _on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}>
+			<KolDetails
+				className="mb-4"
+				_label={t('configurator.explanations')}
+				_open={showExplanations}
+				_on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}
+			>
 				<Introduction />
 			</KolDetails>
-			<hr />
 			<KolHeading _label={t('configurator.headline')} _level={2}></KolHeading>
 			<KolForm
 				_requiredText={''}
@@ -46,20 +50,20 @@ export const Configurator: FC = () => {
 					onSubmit: () => {
 						const errors: Error[] = [];
 						if (setup.kinds.length > 0 && Object.keys(setup.solutionProperties).length > 0) {
-							navigate({
+							void navigate({
 								pathname: '/results',
 								search: setup.toQueryParams().toString(),
 							});
 						} else {
 							if (setup.kinds.length === 0) {
 								errors.push({
-									cb: () => refFirstKindOption.current?.focus(),
+									cb: () => void refFirstKindOption.current?.focus(),
 									msg: t('configurator.errors.noKind'),
 								});
 							}
 							if (Object.keys(setup.solutionProperties).length === 0) {
 								errors.push({
-									cb: () => refFirstSolutionProperty.current?.focus(),
+									cb: () => void refFirstSolutionProperty.current?.focus(),
 									msg: t('configurator.errors.noProperty'),
 								});
 							}
@@ -71,7 +75,7 @@ export const Configurator: FC = () => {
 									top: (refErrorBox.current?.offsetTop ?? offset) - offset,
 								});
 								setTimeout(() => {
-									refErrorBox.current?.focus();
+									void refFirstErrorLink.current?.focus();
 								}, 500);
 							}, 500);
 						}
@@ -80,7 +84,7 @@ export const Configurator: FC = () => {
 				}}
 			>
 				{errors.length > 0 && (
-					<KolAlert className="mt-4" ref={refErrorBox} tabIndex={0} _label={t('configurator.errors.headline')} _type="error" _variant="card" _level={3}>
+					<KolAlert className="mt-4" ref={refErrorBox} _label={t('configurator.errors.headline')} _type="error" _variant="card" _level={3}>
 						<p className="m-0">
 							{t('configurator.errors.description', {
 								label: t('configurator.submit'),
@@ -101,8 +105,8 @@ export const Configurator: FC = () => {
 						<KolInputCheckbox
 							className="my-2"
 							_checked={showKindHints}
-							_icon={{
-								unchecked: 'codicon codicon-close',
+							_icons={{
+								unchecked: 'kolicon kolicon-cross',
 							}}
 							_label={t(showKindHints ? 'configurator.showHints.checked' : 'configurator.showHints.unchecked')}
 							_on={{ onChange: (_, v: any) => setShowKindHints(v === true) }}
@@ -111,7 +115,7 @@ export const Configurator: FC = () => {
 						/>
 						<fieldset className="m-0 p-0">
 							<legend className="m-0 px-0 py-2">{t('configurator.kind.hint')}</legend>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.entries(configurationService.kindOptions).map(([key, kind], index) => (
 									<div key={key}>
 										<KolInputCheckbox
@@ -132,8 +136,8 @@ export const Configurator: FC = () => {
 						<KolInputCheckbox
 							className="mt-2"
 							_checked={showPropertyHints}
-							_icon={{
-								unchecked: 'codicon codicon-close',
+							_icons={{
+								unchecked: 'kolicon kolicon-cross',
 							}}
 							_label={t(showPropertyHints ? 'configurator.showHints.checked' : 'configurator.showHints.unchecked')}
 							_on={{ onChange: (_, v: any) => setShowPropertyHints(v === true) }}
@@ -143,7 +147,7 @@ export const Configurator: FC = () => {
 						<fieldset className="m-0 p-0">
 							<legend className="m-0 px-0 pt-4">{t('configurator.properties.hint')}</legend>
 							<KolHeading _label={t('configurator.properties.functions')} _level={4}></KolHeading>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.getOwnPropertyNames(configurationService.solutionProperties)
 									.filter((key) => !configurationService.strictSolutionOptions.includes(key))
 									.map((key, index) => (
@@ -162,7 +166,7 @@ export const Configurator: FC = () => {
 									))}
 							</div>
 							<KolHeading _label={t('configurator.properties.additional')} _level={4}></KolHeading>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.getOwnPropertyNames(configurationService.solutionProperties)
 									.filter((key) => configurationService.strictSolutionOptions.includes(key))
 									.map((key) => (

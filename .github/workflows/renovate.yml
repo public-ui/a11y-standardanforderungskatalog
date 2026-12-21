@@ -1,0 +1,58 @@
+name: Renovate
+
+# Selbst betriebener Renovate-Lauf nach dem Vorbild von public-ui/kolibri (docs/RENOVATE.md).
+# Er nutzt die GitHub-App publicuibot über die Organisations-Secrets APP_ID und PRIVATE_KEY.
+# Das Zeitfenster für neue Pull Requests legt renovate.json fest.
+
+on:
+  schedule:
+    - cron: '43 16,20,0,4 * * 1-5'
+      timezone: 'Europe/Berlin'
+    - cron: '43 */4 * * 0,6'
+      timezone: 'Europe/Berlin'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only — do not create branches/PRs'
+        type: boolean
+        default: false
+      log_level:
+        description: 'Renovate log level'
+        type: choice
+        options:
+          - info
+          - debug
+        default: info
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  renovate:
+    # Nicht in Forks ausführen.
+    if: github.repository == 'public-ui/a11y-standardanforderungskatalog'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Generate GitHub App token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          client-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.PRIVATE_KEY }}
+
+      - name: Self-hosted Renovate
+        uses: renovatebot/github-action@v46.3.3
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+        env:
+          LOG_LEVEL: ${{ inputs.log_level || 'info' }}
+          RENOVATE_PLATFORM: github
+          RENOVATE_AUTODISCOVER: 'false'
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          RENOVATE_ONBOARDING: 'false'
+          RENOVATE_DRY_RUN: ${{ inputs.dry_run == true && 'full' || '' }}

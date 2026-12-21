@@ -112,8 +112,8 @@ test.describe('Auswahlseite (Configurator)', () => {
 		await expect(errorLinks.first()).toHaveAccessibleName('Bitte wählen Sie mindestens eine Art aus.');
 		await expect(page).not.toHaveURL(/results/);
 
-		// Fokus wird nach dem Scrollen auf die Fehlerbox gesetzt.
-		await expect(app.errorAlert).toBeFocused();
+		// Fokus wird nach dem Scrollen auf den ersten Fehler gesetzt.
+		await expect(errorLinks.first()).toBeFocused();
 	});
 
 	test('Validierung: ohne Art und Eigenschaft erscheinen beide Hinweise; Links fokussieren die Felder', async ({ app }) => {
@@ -124,7 +124,7 @@ test.describe('Auswahlseite (Configurator)', () => {
 		await expect(errorLinks).toHaveCount(2);
 		await expect(errorLinks.nth(0)).toHaveAccessibleName('Bitte wählen Sie mindestens eine Art aus.');
 		await expect(errorLinks.nth(1)).toHaveAccessibleName('Bitte wählen Sie mindestens eine Eigenschaft aus.');
-		await expect(app.errorAlert).toBeFocused();
+		await expect(errorLinks.first()).toBeFocused();
 
 		await errorLinks.nth(0).click();
 		await expect(app.checkbox('Website/Webanwendung')).toBeFocused();
@@ -192,8 +192,8 @@ test.describe('Auswahlseite (Configurator)', () => {
 	});
 
 	test('Footer verlinkt KoliBri und ITZBund und zeigt die Version', async ({ page }) => {
-		await expect(page.getByRole('link', { name: 'KoliBri' })).toHaveAttribute('href', 'https://public-ui.github.io');
+		await expect(page.getByRole('link', { name: /^KoliBri/ })).toHaveAttribute('href', 'https://public-ui.github.io');
 		await expect(page.getByRole('link', { name: 'ITZBund' })).toHaveAttribute('href', 'https://itzbund.de');
-		await expect(page.getByText(/^Version \d+\.\d+\.\d+$/)).toBeVisible();
+		await expect(page.getByText(/^Version \d+\.\d+\.\d+(-[\w.]+)?$/)).toBeVisible();
 	});
 });
