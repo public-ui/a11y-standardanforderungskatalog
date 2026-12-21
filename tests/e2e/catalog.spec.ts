@@ -56,8 +56,15 @@ test('stellt aufeinanderfolgende Details untereinander dar', async ({ page }) =>
 test('richtet Checkboxen einer Zeile trotz unterschiedlich langer Hinweise aus', async ({ page }) => {
 	await page.getByRole('checkbox', { name: 'Erläuterungen zur Auswahl anzeigen' }).first().click();
 	await expect(page.getByText('Jede Art von Dokumenten')).toBeVisible();
-	const [web, pdf] = ['Website/Webanwendung', 'Dokument'].map((name) => page.getByRole('checkbox', { name, exact: true }));
-	expect((await web.boundingBox())!.y).toBe((await pdf.boundingBox())!.y);
+	// Bei 768px bricht „Mobile Anwendung (geschlossen)“ um.
+	await page.setViewportSize({ width: 768, height: 1000 });
+	for (const names of [
+		['Website/Webanwendung', 'Dokument'],
+		['Mobile Anwendung (offen)', 'Mobile Anwendung (geschlossen)'],
+	]) {
+		const [left, right] = names.map((name) => page.getByRole('checkbox', { name, exact: true }));
+		expect((await left.boundingBox())!.y).toBe((await right.boundingBox())!.y);
+	}
 });
 
 test('fokussiert nach dem Absenden den ersten Fehler und springt von dort zum Feld', async ({ page }) => {
