@@ -62,7 +62,7 @@ export const App: FC = () => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="bpa container mx-auto max-w-768px p-4">
+		<div className="p-4">
 			<div className="p-4 shadow-lg rounded flex flex-col gap-2">
 				<KolHeading className="border-0 border-b border-style-solid mb-2 pb-2 border-gray-400 block" _label={t('appTitle')} _level={1}></KolHeading>
 				<RouterProvider router={router} />
