@@ -1,63 +1,27 @@
-import React, { StrictMode } from 'react';
+import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
-import { KoliBriDevHelper, register } from '@public-ui/components';
-import { defineCustomElements } from '@public-ui/components/dist/loader';
-import { DEFAULT } from '@public-ui/theme-default';
+import { register } from '@public-ui/components';
+import { KERN_V2 } from '@public-ui/theme-kern';
 
 import { App } from './components/App';
 import configurationService from './services/configuration';
 import glossary from './services/glossary';
 import initLocales from './services/i18n';
 
+/** Das KERN-Theme blendet das Kreuz nicht angehakter Checkboxen nicht aus, sie wirken dadurch ausgewählt. */
+const patchKern: typeof KERN_V2 = (patch) =>
+	patch(
+		'kern-v2',
+		{
+			'KOL-INPUT-CHECKBOX': `.kol-checkbox--variant-default:not(.kol-checkbox--checked, .kol-checkbox--indeterminate) .kol-icon { display: none; }`,
+		},
+		{ append: true },
+	);
+
 void (async () => {
 	try {
-		await register([DEFAULT], defineCustomElements);
-
-		KoliBriDevHelper.patchThemeTag(
-			'default',
-			'GLOBAL',
-			`
-			.hint {
-				// color: #6B6B7B;
-				color: #595959;
-			}`,
-			{
-				append: true,
-			},
-		);
-		KoliBriDevHelper.patchThemeTag(
-			'default',
-			'KOL-ACCORDION',
-			`
-			h1,
-			h2,
-			h3,
-			h4,
-			h5,
-			h6 {
-				margin: 0;
-				padding: 0;
-			}`,
-			{
-				append: true,
-			},
-		);
-		KoliBriDevHelper.patchThemeTag(
-			'default',
-			'KOL-INPUT-CHECKBOX',
-			`
-			.button .input-label { padding-right: 1rem; }
-			.button .input-label .input-label-span {
-				margin: auto auto;
-				font-weight: 700;
-			}
-
-			`,
-			{
-				append: true,
-			},
-		);
+		await register([KERN_V2, patchKern], []);
 
 		const htmlElement: HTMLElement | null = document.querySelector<HTMLDivElement>('div#bmi-standardanforderungskatalog-app');
 		if (htmlElement instanceof HTMLElement) {

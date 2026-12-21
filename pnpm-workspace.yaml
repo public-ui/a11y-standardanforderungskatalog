@@ -1,0 +1,10 @@
+allowBuilds:
+  '@parcel/watcher': false
+  esbuild: true
+minimumReleaseAgeExclude:
+  - '@public-ui/components@5.0.0-rc.2'
+  - '@public-ui/react@5.0.0-rc.2'
+  - '@public-ui/theme-kern@5.0.0-rc.2'
+overrides:
+  # workbox-build 7.4.1 verlangt glob 11 mit bekannten Schwachstellen.
+  'workbox-build>glob': 14.0.9

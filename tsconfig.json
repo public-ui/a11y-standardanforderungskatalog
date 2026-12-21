@@ -1,16 +1,13 @@
 {
 	"compilerOptions": {
-		"experimentalDecorators": true,
 		"pretty": true,
 		"target": "ESNext",
 		"module": "ESNext",
 		"preserveConstEnums": true,
 		"sourceMap": true,
-		"preserveSymlinks": true,
-		"moduleResolution": "node",
-		"lib": ["es2017", "dom"],
-		"types": ["react", "react-dom"],
-		"typeRoots": ["node_modules/@public-ui", "node_modules/@types", "src/types"],
+		"moduleResolution": "bundler",
+		"lib": ["ES2022", "DOM", "DOM.Iterable"],
+		"types": ["vite/client", "react", "react-dom", "node"],
 		"noUnusedLocals": true,
 		"resolveJsonModule": true,
 		"noEmit": true,
@@ -19,14 +16,12 @@
 		"noImplicitReturns": true,
 		"noFallthroughCasesInSwitch": true,
 		"forceConsistentCasingInFileNames": true,
-		"importHelpers": true,
 		"removeComments": true,
 		"strict": true,
 		"allowSyntheticDefaultImports": true,
-		"jsx": "react",
-		"jsxFactory": "React.createElement",
-		"jsxFragmentFactory": "React.Fragment"
+		"jsx": "react-jsx",
+		"isolatedModules": true
 	},
-	"include": ["src"],
+	"include": ["src", "tests", "*.config.ts"],
 	"exclude": ["node_modules"]
 }

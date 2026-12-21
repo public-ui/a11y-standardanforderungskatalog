@@ -46,20 +46,20 @@ export const Configurator: FC = () => {
 					onSubmit: () => {
 						const errors: Error[] = [];
 						if (setup.kinds.length > 0 && Object.keys(setup.solutionProperties).length > 0) {
-							navigate({
+							void navigate({
 								pathname: '/results',
 								search: setup.toQueryParams().toString(),
 							});
 						} else {
 							if (setup.kinds.length === 0) {
 								errors.push({
-									cb: () => refFirstKindOption.current?.focus(),
+									cb: () => void refFirstKindOption.current?.focus(),
 									msg: t('configurator.errors.noKind'),
 								});
 							}
 							if (Object.keys(setup.solutionProperties).length === 0) {
 								errors.push({
-									cb: () => refFirstSolutionProperty.current?.focus(),
+									cb: () => void refFirstSolutionProperty.current?.focus(),
 									msg: t('configurator.errors.noProperty'),
 								});
 							}
@@ -71,7 +71,7 @@ export const Configurator: FC = () => {
 									top: (refErrorBox.current?.offsetTop ?? offset) - offset,
 								});
 								setTimeout(() => {
-									refErrorBox.current?.focus();
+									void refFirstErrorLink.current?.focus();
 								}, 500);
 							}, 500);
 						}
@@ -80,7 +80,7 @@ export const Configurator: FC = () => {
 				}}
 			>
 				{errors.length > 0 && (
-					<KolAlert className="mt-4" ref={refErrorBox} tabIndex={0} _label={t('configurator.errors.headline')} _type="error" _variant="card" _level={3}>
+					<KolAlert className="mt-4" ref={refErrorBox} _label={t('configurator.errors.headline')} _type="error" _variant="card" _level={3}>
 						<p className="m-0">
 							{t('configurator.errors.description', {
 								label: t('configurator.submit'),
@@ -101,8 +101,8 @@ export const Configurator: FC = () => {
 						<KolInputCheckbox
 							className="my-2"
 							_checked={showKindHints}
-							_icon={{
-								unchecked: 'codicon codicon-close',
+							_icons={{
+								unchecked: 'kolicon kolicon-cross',
 							}}
 							_label={t(showKindHints ? 'configurator.showHints.checked' : 'configurator.showHints.unchecked')}
 							_on={{ onChange: (_, v: any) => setShowKindHints(v === true) }}
@@ -132,8 +132,8 @@ export const Configurator: FC = () => {
 						<KolInputCheckbox
 							className="mt-2"
 							_checked={showPropertyHints}
-							_icon={{
-								unchecked: 'codicon codicon-close',
+							_icons={{
+								unchecked: 'kolicon kolicon-cross',
 							}}
 							_label={t(showPropertyHints ? 'configurator.showHints.checked' : 'configurator.showHints.unchecked')}
 							_on={{ onChange: (_, v: any) => setShowPropertyHints(v === true) }}

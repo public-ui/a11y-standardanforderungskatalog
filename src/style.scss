@@ -1,13 +1,9 @@
 #bmi-standardanforderungskatalog-app {
-	--kolibri-border-radius: 0;
-	--kolibri-color-primary: #0077b6;
-	--kolibri-color-primary-variant: #0077b6;
-
 	* {
-		font-family: BundesSans Web;
+		font-family: 'Fira Sans', sans-serif;
 		hyphens: auto;
 		letter-spacing: inherit;
-		word-break: break-word;
+		overflow-wrap: anywhere;
 		word-spacing: inherit;
 	}
 
@@ -27,8 +23,8 @@
 
 	fieldset {
 		border: none;
-		margin: 1em 0 0 0;
-		padding: .5em 0 0 0;
+		margin: 1em 0 0;
+		padding: .5em 0 0;
 	}
 
 	kol-alert,

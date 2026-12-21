@@ -1,6 +1,4 @@
-import './fetch-excel';
-
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 import { createHashRouter, redirect, RouterProvider } from 'react-router-dom';
 
@@ -64,9 +62,9 @@ export const App: FC = () => {
 	const { t } = useTranslation();
 
 	return (
-		<div className="bpa container mx-auto max-w-768px p-4" data-theme="bpa">
-			<div className="p-4 shadow-lg rounded flex flex-col gap-2" data-theme="bpa">
-				<KolHeading className="border-0 border-b border-style-solid mb-2 pb-2 border-gray-400 block" _label={t('appTitle')}></KolHeading>
+		<div className="bpa container mx-auto max-w-768px p-4">
+			<div className="p-4 shadow-lg rounded flex flex-col gap-2">
+				<KolHeading className="border-0 border-b border-style-solid mb-2 pb-2 border-gray-400 block" _label={t('appTitle')} _level={1}></KolHeading>
 				<RouterProvider router={router} />
 			</div>
 			<p className="m-6 mb-0 text-gray-500 grid gap-2 sm:grid-cols-[1fr_auto] text-center">

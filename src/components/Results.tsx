@@ -11,14 +11,14 @@ import { MdText } from './MdText';
 import { useTitle } from '../hooks/useTitle';
 
 export const Results: FC = () => {
-	const { catalog } = useLoaderData() as { catalog: Catalog };
+	const { catalog } = useLoaderData<{ catalog: Catalog }>();
 
 	const { t } = useTranslation();
 	const navigate = useNavigate();
 	const [showExplanations, setShowExplanations] = React.useState(true);
 	useTitle('Standardanforderungskatalog Anforderungsliste | BMI');
 
-	let description: string[] = t('results.description.text', { returnObjects: true });
+	let description = t('results.description.text', { returnObjects: true }) as string[];
 	if (!Array.isArray(description)) {
 		description = [];
 	}
@@ -53,14 +53,14 @@ export const Results: FC = () => {
 					<KolHeading _label={t('results.requirementList')} _level={2} />
 					<KolInputCheckbox
 						_label={t('results.toolbar.all-expanded')}
-						_variant="button"
+						_variant="switch"
 						_indeterminate={allExpandedState === null}
 						_checked={allExpandedState === true}
 						_value={'expanded'}
 						_icons={{
-							unchecked: 'codicon codicon-close',
-							checked: 'codicon codicon-check',
-							indeterminate: 'codicon codicon-chrome-minimize',
+							unchecked: 'kolicon kolicon-cross',
+							checked: 'kolicon kolicon-check',
+							indeterminate: 'kolicon kolicon-minus',
 						}}
 						_on={{
 							onChange: () => {
@@ -83,7 +83,7 @@ export const Results: FC = () => {
 					_label={t('results.back')}
 					_on={{
 						onClick: () =>
-							navigate({
+							void navigate({
 								pathname: '/',
 							}),
 					}}
