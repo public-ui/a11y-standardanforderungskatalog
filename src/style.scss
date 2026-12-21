@@ -37,4 +37,34 @@
 		list-style-type: none;
 	}
 
+	/* KoliBri-Marke wie auf formio.modevel.de */
+	.kolibri-brand {
+		align-items: center;
+		color: #131525;
+		display: inline-flex;
+		gap: 4px;
+		text-decoration: none;
+	}
+
+	.kolibri-brand-bird {
+		font-family: kolicons, sans-serif;
+		font-size: 20px;
+		line-height: 1;
+	}
+
+	.kolibri-brand-name {
+		font-size: 16px;
+		font-weight: 700;
+		letter-spacing: -.01em;
+		line-height: 24px;
+	}
+
+	.kolibri-brand-suffix {
+		color: #51577a;
+		font-size: 12px;
+		font-weight: 600;
+		letter-spacing: .14em;
+		line-height: 16px;
+		text-transform: uppercase;
+	}
 }
