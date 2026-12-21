@@ -11,6 +11,7 @@
 		"noUnusedLocals": true,
 		"resolveJsonModule": true,
 		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"skipLibCheck": true,
 		"noUnusedParameters": true,
 		"noImplicitReturns": true,
@@ -22,6 +23,6 @@
 		"jsx": "react-jsx",
 		"isolatedModules": true
 	},
-	"include": ["src", "tests", "*.config.ts"],
+	"include": ["src", "tests", "vite", "*.config.ts"],
 	"exclude": ["node_modules"]
 }

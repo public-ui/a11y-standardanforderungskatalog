@@ -1,16 +1,13 @@
 import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
-import { createHashRouter, redirect, RouterProvider } from 'react-router-dom';
+import { createHashRouter, redirect, RouterProvider, type LoaderFunctionArgs } from 'react-router-dom';
 
 import { KolHeading, KolLink } from '@public-ui/react';
 
 import packageJson from '../../package.json';
 import { Catalog } from '../data/catalog';
 import { RequirenmentSetup } from '../data/setup';
-import DataService from '../services/data';
 import { Configurator } from './Configurator';
-import { Results } from './Results';
-import './fetch-excel';
 
 const scrollToTop = () => {
 	setTimeout(() => {
@@ -36,18 +33,24 @@ const router = createHashRouter([
 	},
 	{
 		path: '/results',
-		loader: async ({ request }) => {
-			const url = new URL(request.url);
-			const q = url.searchParams;
+		// Erst bei Bedarf laden: Das Lesen der Excel-Datei braucht die Startseite nicht.
+		lazy: async () => {
+			const [{ Results }, { default: DataService }] = await Promise.all([import('./Results'), import('../services/data')]);
+			return {
+				Component: Results,
+				loader: async ({ request }: LoaderFunctionArgs) => {
+					const url = new URL(request.url);
+					const q = url.searchParams;
 
-			const dataService = new DataService();
-			await dataService.loadData();
+					const dataService = new DataService();
+					await dataService.loadData();
 
-			scrollToTop();
+					scrollToTop();
 
-			return { catalog: new Catalog(RequirenmentSetup.fromQueryParams(q), dataService) };
+					return { catalog: new Catalog(RequirenmentSetup.fromQueryParams(q), dataService) };
+				},
+			};
 		},
-		element: <Results />,
 	},
 	{
 		// 404

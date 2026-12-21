@@ -34,6 +34,9 @@ const patchKern: typeof KERN_V2 = (patch) =>
 		{ append: true },
 	);
 
+// Nach einer neuen Auslieferung fehlen einer noch offenen Seite die alten, nachladbaren Dateien.
+window.addEventListener('vite:preloadError', () => window.location.reload());
+
 void (async () => {
 	try {
 		await register([KERN_V2, patchKern], []);

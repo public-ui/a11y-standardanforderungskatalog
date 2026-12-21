@@ -5,10 +5,15 @@ import { useLoaderData, useNavigate } from 'react-router-dom';
 import { KolButton, KolDetails, KolHeading, KolInputCheckbox } from '@public-ui/react';
 
 import { Catalog } from '../data/catalog';
-import { CsvExporter, HtmlExporter } from '../services/exporter';
 import { ResultItem } from './ResultItem';
 import { MdText } from './MdText';
 import { useTitle } from '../hooks/useTitle';
+
+/** Erst beim Klick laden: Die Exporte bringen eigene Bibliotheken für Markdown und CSV mit. */
+const download = async (type: 'html' | 'csv', catalog: Catalog) => {
+	const { CsvExporter, HtmlExporter } = await import('../services/exporter');
+	new (type === 'html' ? HtmlExporter : CsvExporter)(catalog).download();
+};
 
 export const Results: FC = () => {
 	const { catalog } = useLoaderData<{ catalog: Catalog }>();
@@ -46,10 +51,10 @@ export const Results: FC = () => {
 			</KolDetails>
 			<ul className="flex flex-wrap gap-2 flex-justify-center list-none" aria-label={t('results.toolbar.desc')}>
 				<li className="p-0 m-0">
-					<KolButton className="w-full" _label={t('results.export.html')} _on={{ onClick: () => new HtmlExporter(catalog).download() }} />
+					<KolButton className="w-full" _label={t('results.export.html')} _on={{ onClick: () => void download('html', catalog) }} />
 				</li>
 				<li className="p-0 m-0">
-					<KolButton className="w-full" _label={t('results.export.csv')} _on={{ onClick: () => new CsvExporter(catalog).download() }} />
+					<KolButton className="w-full" _label={t('results.export.csv')} _on={{ onClick: () => void download('csv', catalog) }} />
 				</li>
 			</ul>
 			<div className="flex flex-col gap-2">
