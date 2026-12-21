@@ -2,7 +2,7 @@
 
 Dieses Git Repository enthält Ressourcen und Informationen im Zusammenhang mit der Barrierefreiheit für die öffentlichen Stellen des Bundes, speziell bezogen auf die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) und die Europäische Norm EN 301 549.
 
-Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert. 
+Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert.
 
 ## Inhalte
 
@@ -36,6 +36,8 @@ pnpm start    # Entwicklungsserver
 pnpm build    # Build nach dist
 pnpm test:e2e # Browsertests, siehe tests/README.md
 ```
+
+Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link steht als Kommentar am Pull Request. Sie zeigt Beispieldaten, weil `katalog.xlsx` nicht im Repository liegt.
 
 Jeder Pull Request durchläuft Format, ESLint, Stylelint, Knip, Build, Browsertests, Audit und CodeQL. Abhängigkeiten aktualisiert Renovate (`renovate.json`): Minor- und Patch-Updates werden bei grüner Pipeline automatisch übernommen, Major-Updates erst nach Freigabe im Dependency Dashboard.
 

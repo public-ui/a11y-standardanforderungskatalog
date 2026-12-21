@@ -11,6 +11,7 @@
 		"noUnusedLocals": true,
 		"resolveJsonModule": true,
 		"noEmit": true,
+		"allowImportingTsExtensions": true,
 		"skipLibCheck": true,
 		"noUnusedParameters": true,
 		"noImplicitReturns": true,
