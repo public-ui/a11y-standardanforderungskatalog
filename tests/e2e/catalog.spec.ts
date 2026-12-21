@@ -38,12 +38,6 @@ test('verwendet das KERN-Theme mit geladenen Schriften', async ({ page }) => {
 	await expect.poll(fonts).toEqual(expect.arrayContaining(['Fira Sans', 'material-symbols-subset']));
 });
 
-test('enthält im normalen Build keine PWA', async ({ page }) => {
-	await expect(page.getByRole('button', { name: 'Anforderungskatalog erstellen' })).toBeVisible();
-	await expect(page.locator('link[rel="manifest"]')).toHaveCount(0);
-	expect(await page.evaluate(async () => (await navigator.serviceWorker.getRegistrations()).length)).toBe(0);
-});
-
 test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
 	const icon = (label: string) => page.locator('kol-input-checkbox', { hasText: label }).locator('.kol-checkbox__icon');
 	await expect(icon('Basisfunktionalität')).toBeVisible();

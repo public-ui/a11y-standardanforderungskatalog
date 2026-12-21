@@ -13,8 +13,3 @@ import './style.scss';
 
 // App
 import './react.main';
-
-// PWA (optional, nur mit `pnpm build:pwa`)
-if (import.meta.env.MODE === 'pwa') {
-	void import('./services/pwa').then(({ registerServiceWorker }) => registerServiceWorker());
-}
