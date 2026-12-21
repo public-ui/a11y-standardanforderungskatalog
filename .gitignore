@@ -52,3 +52,8 @@ Thumbs.db
 !/public/assets/kolibri.png
 
 .kolibri.migrate.json
+
+# Playwright
+/test-results/
+/playwright-report/
+!/tests/e2e/__snapshots__/**/*.csv

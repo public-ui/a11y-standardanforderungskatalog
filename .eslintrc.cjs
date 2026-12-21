@@ -19,6 +19,13 @@ config.overrides.push({
 	},
 });
 
+config.overrides.push({
+	files: ['tests/**/*.ts', 'playwright.config.ts'],
+	parserOptions: {
+		project: './tsconfig.e2e.json',
+	},
+});
+
 config.plugins = config.plugins || [];
 config.plugins.push('react');
 config.plugins.push('jsx-a11y');

@@ -23,6 +23,8 @@
 		"lint": "eslint \"{src,tests}/**/*.{html,js,json,jsx,ts,tsx,gql,graphql}\"",
 		"serve": "cross-env NODE_ENV=development webpack serve --devtool=source-map --no-hot",
 		"start": "npm run serve -- --open",
+		"test:e2e": "npm run build && playwright test",
+		"test:e2e:update": "playwright test --update-snapshots",
 		"postinstall": "npm-run-all postinstall:copy:* && npm run postinstall:remove",
 		"postinstall:copy:components-assets": "cpy \"node_modules/@public-ui/components/assets/**/*\" public/assets --dot",
 		"postinstall:copy:theme-assets": "cpy \"node_modules/@public-ui/theme-default/assets/**/*\" public/assets --dot",
@@ -56,6 +58,7 @@
 		"@leanup/stack": "1.3.50",
 		"@leanup/stack-react": "1.3.50",
 		"@leanup/stack-webpack": "1.3.50",
+		"@playwright/test": "1.63.0",
 		"@types/csv-stringify": "3.1.0",
 		"@types/i18next": "13.0.0",
 		"@types/markdown-it": "14.0.1",
@@ -85,7 +88,8 @@
 		"rimraf": "3.0.2",
 		"ts-node": "10.9.2",
 		"tslib": "2.6.2",
-		"typescript": "5.4.5"
+		"typescript": "5.4.5",
+		"write-excel-file": "4.1.21"
 	},
 	"files": [
 		"dist",

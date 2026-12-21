@@ -1,0 +1,21 @@
+summary: Anwendungsbeispiele
+input[checkbox]: Erläuterungen zur Auswahl anzeigen
+input[checkbox]: Website/Webanwendung
+input[checkbox]: Dokument
+input[checkbox]: Software (offen)
+input[checkbox]: Software (geschlossen)
+input[checkbox]: Mobile Anwendung (offen)
+input[checkbox]: Mobile Anwendung (geschlossen)
+input[checkbox]: Hardware
+input[checkbox]: Vermittlungs-/Notrufdienst
+input[checkbox]: Erläuterungen zur Auswahl anzeigen
+input[checkbox]: Basisfunktionalität
+input[checkbox]: Audio
+input[checkbox]: Video
+input[checkbox]: Zweiwege-Sprachkommunikation
+input[checkbox]: Echtzeittext (RTT)
+input[checkbox]: Biometrie
+input[checkbox]: Autorenwerkzeug
+input[checkbox]: Informativ
+input[checkbox]: Höchstmögliches Maß
+button: Anforderungskatalog erstellen
