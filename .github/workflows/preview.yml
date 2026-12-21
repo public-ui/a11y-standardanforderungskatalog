@@ -63,8 +63,10 @@ jobs:
             const { owner, repo } = context.repo;
             const issue_number = context.issue.number;
             const marker = '<!-- pr-preview -->';
-            const url = `https://raw.githack.com/${owner}/${repo}/preview-pr-${issue_number}/index.html`;
-            const body = `${marker}\n🔍 **Vorschau:** ${url}\n\nDer Katalog stammt von kolibri.bund.de. Jeder Push baut sie neu, beim Schließen wird sie gelöscht.`;
+            // Commit statt Branch verlinken: Branch-Adressen liefert githack minutenlang aus dem Zwischenspeicher.
+            const { data: branch } = await github.rest.repos.getBranch({ owner, repo, branch: `preview-pr-${issue_number}` });
+            const url = `https://raw.githack.com/${owner}/${repo}/${branch.commit.sha}/index.html`;
+            const body = `${marker}\n🔍 **Vorschau:** ${url}\n\nDer Katalog stammt von kolibri.bund.de. Jeder Push baut sie neu und aktualisiert diesen Link.`;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
             const existing = comments.find((comment) => comment.user.type === 'Bot' && comment.body.startsWith(marker));
             if (existing) {
