@@ -26,9 +26,10 @@ jobs:
         with:
           persist-credentials: false
       - uses: ./.github/actions/pnpm-setup
+      # Beim Bauen laden: Der Server erlaubt keinen Abruf durch Browser von anderen Domains (kein CORS).
+      - name: Download catalog
+        run: pnpm catalog
       - run: pnpm build
-      - name: Add demo catalog
-        run: node scripts/demoCatalog.mts
       - uses: actions/upload-artifact@v7
         with:
           name: preview
@@ -63,7 +64,7 @@ jobs:
             const issue_number = context.issue.number;
             const marker = '<!-- pr-preview -->';
             const url = `https://raw.githack.com/${owner}/${repo}/preview-pr-${issue_number}/index.html`;
-            const body = `${marker}\n🔍 **Vorschau:** ${url}\n\nSie zeigt Beispieldaten, nicht den echten Katalog. Jeder Push baut sie neu, beim Schließen wird sie gelöscht.`;
+            const body = `${marker}\n🔍 **Vorschau:** ${url}\n\nDer Katalog stammt von kolibri.bund.de. Jeder Push baut sie neu, beim Schließen wird sie gelöscht.`;
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
             const existing = comments.find((comment) => comment.user.type === 'Bot' && comment.body.startsWith(marker));
             if (existing) {

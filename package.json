@@ -15,6 +15,7 @@
 	},
 	"scripts": {
 		"build": "tsc && vite build",
+		"catalog": "curl --fail --silent --show-error --location --retry 3 --max-time 60 --output public/config/katalog.xlsx https://kolibri.bund.de/stdanfkat/current/config/katalog.xlsx",
 		"clean": "git clean -f -d -X",
 		"format": "prettier --check {src,tests}/**",
 		"glossary": "node ./scripts/importGlossary.mts",

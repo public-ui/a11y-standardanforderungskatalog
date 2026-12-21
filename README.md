@@ -32,12 +32,13 @@ Voraussetzungen: Node.js 24 und pnpm (Version siehe `packageManager` in der `pac
 
 ```bash
 pnpm install
+pnpm catalog  # aktuellen Katalog von kolibri.bund.de nach public/config laden
 pnpm start    # Entwicklungsserver
 pnpm build    # Build nach dist
 pnpm test:e2e # Browsertests, siehe tests/README.md
 ```
 
-Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link steht als Kommentar am Pull Request. Sie zeigt Beispieldaten, weil `katalog.xlsx` nicht im Repository liegt.
+Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link steht als Kommentar am Pull Request. Sie enthält den aktuellen Katalog von kolibri.bund.de.
 
 Jeder Pull Request durchläuft Format, ESLint, Stylelint, Knip, Build, Browsertests, Audit und CodeQL. Abhängigkeiten aktualisiert Renovate (`renovate.json`): Minor- und Patch-Updates werden bei grüner Pipeline automatisch übernommen, Major-Updates erst nach Freigabe im Dependency Dashboard.
 
