@@ -189,14 +189,14 @@ importers:
         specifier: 5.3.0
         version: 5.3.0
       '@public-ui/components':
-        specifier: 5.0.0-rc.2
-        version: 5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+        specifier: 5.0.0-rc.4
+        version: 5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@public-ui/react':
-        specifier: 5.0.0-rc.2
-        version: 5.0.0-rc.2(@public-ui/components@5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.7)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 5.0.0-rc.4
+        version: 5.0.0-rc.4(@public-ui/components@5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.7)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@public-ui/theme-kern':
-        specifier: 5.0.0-rc.2
-        version: 5.0.0-rc.2(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
+        specifier: 5.0.0-rc.4
+        version: 5.0.0-rc.4(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))
       csv-stringify:
         specifier: 6.9.0
         version: 6.9.0
@@ -909,24 +909,24 @@ packages:
     engines: {node: '>=20'}
     hasBin: true
 
-  '@public-ui/components@5.0.0-rc.2':
-    resolution: {integrity: sha512-h3dOG5ChqzKYAyx02L+/pwpZq22s6Ewscv6c4KlAUikq3sn80JuIpVFZmj07PLEqmB6N11e2Or5E3GR8xpHmTw==}
+  '@public-ui/components@5.0.0-rc.4':
+    resolution: {integrity: sha512-CFnz8FHRkmQXLkCHiDfARrXKTAzV9jerjF9qiliorvS7FoljPIDZXHoCAlD/mq+ffQ75QQZ4XhCjEYiiXegVBQ==}
     hasBin: true
     peerDependencies:
       adopted-style-sheets: 1.2.0-rc.9
 
-  '@public-ui/react@5.0.0-rc.2':
-    resolution: {integrity: sha512-+2RSYGaaYSdPsSbsIogfeq+JXPwx+WNelMTn0gIogd7fzuCVoST+a3bPRYktWztq1H8cA+QW6pgqabbmmm3zpg==}
+  '@public-ui/react@5.0.0-rc.4':
+    resolution: {integrity: sha512-7HK9zoyBhfXEdlTDozUxFEiaN07b8EuU/XpTet4P5inX3JtkjlWhoPLc8QM/QUHkN9pKOgmXSUZ56fUivk04AA==}
     peerDependencies:
-      '@public-ui/components': 5.0.0-rc.2
+      '@public-ui/components': 5.0.0-rc.4
       react: 19.x
       react-dom: 19.x
 
-  '@public-ui/theme-kern@5.0.0-rc.2':
-    resolution: {integrity: sha512-r4oHI/31Wh/+5VhTGmuCy+qSpsR1hwYRB/ctIPL0hRsce1627Fff6E26ltCsiCJYK3eNvPbFxnpMmpSOMSlyCQ==}
+  '@public-ui/theme-kern@5.0.0-rc.4':
+    resolution: {integrity: sha512-siZ1wfoXxNRm6ejxawUz+CfiPwNsgFK4KUYc3zk87b04BB8W3t0Z9oW74HAnypncVEWoSNgwDZQ4kaIJONUAVQ==}
     peerDependencies:
       '@fontsource/fira-sans': 5.3.0
-      '@public-ui/components': 5.0.0-rc.2
+      '@public-ui/components': 5.0.0-rc.4
     peerDependenciesMeta:
       '@fontsource/fira-sans':
         optional: true
@@ -3620,7 +3620,7 @@ snapshots:
     dependencies:
       playwright: 1.66.1
 
-  '@public-ui/components@5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))':
+  '@public-ui/components@5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))':
     dependencies:
       '@floating-ui/dom': 1.8.0
       adopted-style-sheets: 1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)
@@ -3630,9 +3630,9 @@ snapshots:
       typed-bem: 1.0.2
       wcag-contrast: 3.0.0
 
-  '@public-ui/react@5.0.0-rc.2(@public-ui/components@5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.7)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@public-ui/react@5.0.0-rc.4(@public-ui/components@5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))(@stencil/core@4.45.7)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
       '@stencil/react-output-target': 1.8.1(@stencil/core@4.45.7)(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -3640,9 +3640,9 @@ snapshots:
       - '@stencil/core'
       - '@types/react'
 
-  '@public-ui/theme-kern@5.0.0-rc.2(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))':
+  '@public-ui/theme-kern@5.0.0-rc.4(@fontsource/fira-sans@5.3.0)(@public-ui/components@5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35)))':
     dependencies:
-      '@public-ui/components': 5.0.0-rc.2(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
+      '@public-ui/components': 5.0.0-rc.4(adopted-style-sheets@1.2.0-rc.9(lightningcss@1.33.0)(postcss@8.5.35))
     optionalDependencies:
       '@fontsource/fira-sans': 5.3.0
 
