@@ -1,0 +1,116 @@
+name: PR Preview
+
+# Vorschau je Pull Request nach dem Vorbild der FInK-Website: Der Build liegt im Branch
+# preview-pr-<Nummer>, raw.githack.com liefert ihn aus. Nach dem Mergen oder Schließen wird der Branch gelöscht.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+  # Fängt liegen gebliebene Branches: Bei Merge-Konflikten startet GitHub keine pull_request-Workflows.
+  schedule:
+    - cron: '37 3 * * *'
+
+concurrency:
+  group: preview-${{ github.event.pull_request.number || 'cleanup' }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  # Ohne Schreibrechte, weil hier der Code des Pull Requests läuft.
+  build:
+    # Pull Requests aus Forks haben keine Schreibrechte und bekommen keine Vorschau.
+    if: github.event_name == 'pull_request' && github.event.action != 'closed' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/pnpm-setup
+      # Beim Bauen laden: Der Server erlaubt keinen Abruf durch Browser von anderen Domains (kein CORS).
+      - name: Download catalog
+        run: pnpm fetch:catalog
+      - run: pnpm build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: preview
+          path: dist
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: preview
+          path: dist
+      - name: Update preview branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: preview-pr-${{ github.event.pull_request.number }}
+          publish_dir: dist
+          # Alte Builds bleiben liegen: Eine zwischengespeicherte index.html findet sonst ihre Skripte nicht.
+          keep_files: true
+          commit_message: 'Preview: PR #${{ github.event.pull_request.number }}'
+      - name: Comment preview link
+        uses: actions/github-script@v9
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const issue_number = context.issue.number;
+            const marker = '<!-- pr-preview -->';
+            const url = `https://raw.githack.com/${owner}/${repo}/preview-pr-${issue_number}/index.html`;
+            const body = `${marker}\n🔍 **Vorschau:** ${url}\n\nDer Katalog stammt von kolibri.bund.de. Nach einem Push ist sie in etwa 5 Minuten aktuell, nach dem Mergen oder Schließen wird sie gelöscht.`;
+            const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
+            const existing = comments.find((comment) => comment.user.type === 'Bot' && comment.body.startsWith(marker));
+            if (existing) {
+              await github.rest.issues.updateComment({ owner, repo, comment_id: existing.id, body });
+            } else {
+              await github.rest.issues.createComment({ owner, repo, issue_number, body });
+            }
+      # GitHub hält Branch-Dateien bis zu 5 Minuten vor, je nach Region unterschiedlich lange, und githack
+      # speichert sie danach noch einmal. Deshalb githack leeren, bis dort der neue Stand ankommt.
+      # Dateien mit Hash im Namen veralten nicht.
+      - name: Refresh preview link
+        run: |
+          url="https://raw.githack.com/$GITHUB_REPOSITORY/preview-pr-$PR"
+          for _ in $(seq 1 16); do
+            find dist -type f -not -path 'dist/assets/*' -printf '%P\n' | while read -r file; do
+              curl -sSf -o /dev/null --retry 2 -X DELETE "https://raw.githack.com/purge?url=$url/$file"
+            done
+            sleep 5
+            if curl -sf "$url/index.html" | cmp -s - dist/index.html; then echo "Aktuell: $url/index.html"; exit 0; fi
+            sleep 20
+          done
+          echo "::warning::$url/index.html liefert noch den alten Stand."
+        env:
+          PR: ${{ github.event.pull_request.number }}
+
+  cleanup:
+    if: >-
+      github.repository == 'public-ui/a11y-standardanforderungskatalog' && (github.event_name == 'schedule' ||
+      (github.event.action == 'closed' && github.event.pull_request.head.repo.full_name == github.repository))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - name: Delete preview branches of closed pull requests
+        run: |
+          refs=$(gh api --paginate "repos/$GITHUB_REPOSITORY/git/matching-refs/heads/preview-pr-" --jq '.[].ref')
+          for ref in $refs; do
+            state=$(gh api "repos/$GITHUB_REPOSITORY/pulls/${ref##*-}" --jq .state)
+            echo "$ref: $state"
+            if [ "$state" = closed ]; then gh api --method DELETE "repos/$GITHUB_REPOSITORY/git/$ref"; fi
+          done
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
