@@ -1,0 +1,33 @@
+{
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=audio": [
+		"Fx-03 Reine Audio-Inhalte"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=video": [
+		"Fx-04 Untertitel (aufgezeichnet)"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=zweiWege": [
+		"Fx-08 Audio-Bandbreite"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=rtt": [
+		"Fx-09 RTT-Kommunikation"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=biometric": [
+		"Fx-10 Biometrie"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=authorTools": [
+		"Fx-11 Barrierefreie Inhalte erstellen"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=informativ": [
+		"Fx-06 Informativer Hinweis",
+		"Fx-12 Dokumenttitel"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=aaa": [
+		"Fx-05 Position (höchstmögliches Maß)"
+	]
+}

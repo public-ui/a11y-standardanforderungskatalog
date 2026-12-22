@@ -1,0 +1,47 @@
+{
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics+informativ": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-06 Informativer Hinweis",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-12 Dokumenttitel",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics+aaa": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-05 Position (höchstmögliches Maß)",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics+informativ+aaa": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-05 Position (höchstmögliches Maß)",
+		"Fx-06 Informativer Hinweis",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-12 Dokumenttitel",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=web-site+documents+software-open+software-closed+mobil-open+mobil-closed+hardware+emergency-services | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools+informativ+aaa": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-03 Reine Audio-Inhalte",
+		"Fx-04 Untertitel (aufgezeichnet)",
+		"Fx-05 Position (höchstmögliches Maß)",
+		"Fx-06 Informativer Hinweis",
+		"Fx-07 Hardware-Bedienelemente",
+		"Fx-08 Audio-Bandbreite",
+		"Fx-09 RTT-Kommunikation",
+		"Fx-10 Biometrie",
+		"Fx-11 Barrierefreie Inhalte erstellen",
+		"Fx-12 Dokumenttitel",
+		"Fx-13 Ohne Anforderungstext"
+	]
+}

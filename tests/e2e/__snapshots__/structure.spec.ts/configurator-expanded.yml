@@ -1,0 +1,87 @@
+- heading "Standardanforderungskatalog" [level=1]
+- group:
+  - strong: Erläuterungen
+  - region "Erläuterungen":
+    - paragraph: "Für die Umsetzung von digitaler Barrierefreiheit existieren verschiedene Regelwerke: die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0), die Europäische Norm EN 301 549 und die Web Content Accessibility Guidelines (WCAG) 2.1 des World Wide Web Konsortiums. Diese enthalten eine Vielzahl detaillierter Anforderungen an die Barrierefreiheit von IT-Lösungen, welche vollständig im Standardanforderungskatalog abgebildet sind."
+    - paragraph: "In der Praxis ist es notwendig, aus der Vielzahl der Barrierefreiheitsanforderungen diejenigen zu identifizieren, die auf die spezifische IT-Lösung zutreffen. Der Standardanforderungskatalog dient dafür als Werkzeug: Er bietet eine valide Vorauswahl der Barrierefreiheitsanforderungen."
+    - paragraph: "Der Standardanforderungskatalog lässt sich in folgenden Schritten nutzen:"
+    - list:
+      - listitem: Für die Erstellung einer Liste von Anforderungen für eine spezifische IT-Lösung geben Sie bitte zunächst an, um welche Art von IT-Lösung es sich handelt. Sollte Ihre Ausschreibung ergebnisoffen sein, also eine Software- oder Web-Lösung in Betracht kommen, können Sie eine Mehrfachauswahl vornehmen.
+      - listitem: Geben Sie nun an, welche Anforderungen Sie sehen möchten. Dazu können Sie aus verschiedenen Filtermöglichkeiten wählen.
+      - listitem: Klicken Sie nach Auswahl der gewünschten Filter auf den Button „Anforderungskatalog erstellen“.
+      - listitem: Im Anschluss werden Ihnen alle für Ihre spezifische IT-Lösung relevanten Barrierefreiheitsanforderungen angezeigt. Sie haben die Möglichkeit, die Liste der Anforderungen als HTML- oder CSV-Datei herunterzuladen und weiter zu bearbeiten.
+    - paragraph: Bitte beachten Sie, dass der Standardanforderungskatalog – abweichend vom Portal Barrierefreiheit – keine geschlechtergerechte Sprache verwendet. Dies liegt daran, dass der Standardanforderungskatalog die Sprache der gesetzlichen Grundlage originalgetreu wiedergibt.
+    - paragraph: Wir möchten darauf hinweisen, dass der Katalog nicht rechtlich bindend ist. Er stellt ein von Experten entwickeltes Werkzeug dar, das die Identifikation und Umsetzung von Anforderungen an die Barrierefreiheit erleichtern soll.
+    - group:
+      - strong: Anwendungsbeispiele
+      - region "Anwendungsbeispiele":
+        - group:
+          - strong: "Beispiel 1: Informative Website mit Dokumenten und Videos"
+          - 'region "Beispiel 1: Informative Website mit Dokumenten und Videos"':
+            - paragraph: Sie möchten eine informative Website umsetzen, auf der sich Ihre Behörde vorstellt. Die Website enthält herunterladbare PDF-Dokumente und ein Gästebuch.
+            - list:
+              - listitem: Bitte wählen Sie bei Art der IT-Lösung „Website/Webanwendung“ und „Dokumente“ aus.
+              - listitem: Bitte wählen Sie bei Funktionalität „Basisfunktionalität“ und „Autorenwerkzeuge“ aus.
+              - listitem: Für zentrale Navigations- und Einstiegsangebote soll ein höchstmögliches Maß an Barrierefreiheit angestrebt werden. Bitte wählen Sie bei zusätzlichen Auswahlkriterien „Höchstmögliches Maß“ aus. (Dies gilt für öffentliche Stellen des Bundes. Bitte beachten Sie entsprechende Landesgesetze).
+        - group:
+          - strong: "Beispiel 2: Webanwendung"
+          - 'region "Beispiel 2: Webanwendung"':
+            - paragraph: Sie möchten eine interaktive Webanwendung umsetzen, z. B. einen Antragsassistenten. Die Webanwendung enthält ein Erklärvideo.
+            - list:
+              - listitem: Bitte wählen Sie bei Art der IT-Lösung „Website/Webanwendung“ aus.
+              - listitem: Wählen Sie bei Funktionalität „Basisfunktionalität“ und „Video“ aus.
+        - group:
+          - strong: "Beispiel 3: Mobile Anwendung (App)"
+          - 'region "Beispiel 3: Mobile Anwendung (App)"':
+            - paragraph: Sie möchten eine Mobile Anwendung (App) umsetzen. Die App soll Dokumente und einen Videochat beinhalten und auf eigenen mobilen Geräten installiert werden können.
+            - list:
+              - listitem: Bitte wählen Sie bei Art der IT-Lösung „Mobile Anwendung (offen)“ und „Dokumente“ aus.
+              - listitem: Wählen Sie bei Funktionalität „Basisfunktionalität“ und „Zweiwege-Sprachkommunikation“ aus.
+- heading "Auswahl" [level=2]
+- heading "Welche Art der IT-Lösung wird entwickelt oder angeschafft?" [level=3]
+- checkbox "Erläuterungen zur Auswahl anzeigen" [checked]
+- text: Erläuterungen zur Auswahl anzeigen
+- group "Bitte wählen Sie mindestens eine der folgenden Arten aus.":
+  - text: Bitte wählen Sie mindestens eine der folgenden Arten aus.
+  - checkbox "Website/Webanwendung"
+  - text: Website/Webanwendung Jede IT-Lösung, die mit Webtechnologie erstellt wurde und über eine URL aufrufbar ist. Dies sind sowohl informative Inter-/Intranetauftritte als auch (mobile) Anwendungen, die im Browser wiedergegeben werden.
+  - checkbox "Dokument"
+  - text: Dokument Jede Art von Dokumenten, die nicht als Web-Inhalt bereitgestellt werden, z. B. PDF oder Office-Dateien. Die Anforderungen gelten sowohl für eigenständig erzeugte Dokumente als auch für Dokumente, die über eine IT-Anwendung bereitgestellt oder von ihr erzeugt werden.
+  - checkbox "Software (offen)"
+  - text: Software (offen) Programme, die nicht im Browser aufgerufen werden können (z. B. Desktop-Anwendungen).
+  - checkbox "Software (geschlossen)"
+  - text: Software (geschlossen) Programme, die nicht im Browser aufgerufen werden können und die keine Schnittstellen zu Assistenztechnologien unterstützten. Das bedeutet, dass Endbenutzer keine Einstellungen ändern, Installationen durchführen oder Anschlüsse hinzufügen können, z. B. Selbstbedienungsterminals.
+  - checkbox "Mobile Anwendung (offen)"
+  - text: Mobile Anwendung (offen) Programme, die speziell für mobile Geräte entwickelt werden und nicht in einem Browser aufgerufen werden können (z. B. Android- oder iOS-Apps).
+  - checkbox "Mobile Anwendung (geschlossen)"
+  - text: Mobile Anwendung (geschlossen) Programme, die speziell für mobile Geräte entwickelt werden, nicht im Browser aufgerufen werden können und die keine Schnittstellen zu Assistenztechnologien unterstützten. Das bedeutet, dass Endbenutzer keine Einstellungen ändern, Installationen durchführen oder Anschlüsse hinzufügen können, z. B. Software für Handheld-Geräte.
+  - checkbox "Hardware"
+  - text: Hardware Jede physische Komponente einer IT-Lösung, z. B. PC, Notebook, Drucker, Scanner und andere Peripheriegeräte.
+  - checkbox "Vermittlungs-/Notrufdienst"
+  - text: Vermittlungs-/Notrufdienst Spezielle Dienstleistungen zur Vermittlung von Kommunikationsdiensten, z. B. Text, Gebärden oder Sprache, oder Dienste, bei denen ein Notruf abgesetzt werden kann. I. d. R. handelt es sich dabei um IT-Angebote, die durch Websites/Webanwendungen, Software oder mobile Anwendungen ausgeführt werden. Beispiele umfassen die Behördenrufnummer 115, den Ärztlichen Bereitschaftsdienst 116 117 und Notruf-Apps.
+- heading "Welche der folgenden Eigenschaften treffen zu?" [level=3]
+- checkbox "Erläuterungen zur Auswahl anzeigen" [checked]
+- text: Erläuterungen zur Auswahl anzeigen
+- group "Bitte wählen Sie mindestens eine der folgenden Eigenschaften aus.":
+  - text: Bitte wählen Sie mindestens eine der folgenden Eigenschaften aus.
+  - heading "Funktionalitäten" [level=4]
+  - checkbox "Basisfunktionalität" [checked]
+  - text: Basisfunktionalität Basisfunktionalitäten sind alle Funktionalitäten, die erfahrungsgemäß in allen Anwendungen vorhanden sind. Der Filter „Basisfunktionalität“ ist standardmäßig immer ausgewählt.
+  - checkbox "Audio"
+  - text: Audio Audiofunktionalität ist die akustische oder klangliche Wiedergabe von Informationen.
+  - checkbox "Video"
+  - text: Video Videofunktionalität ist die synchrone Wiedergabe von visuellen (sichtbaren) und optional akustischen (hörbaren) Informationen.
+  - checkbox "Zweiwege-Sprachkommunikation"
+  - text: Zweiwege-Sprachkommunikation Zweiwege-Sprachkommunikation ist der Austausch von Sprach- und/oder Videoinformationen in zwei Richtungen (z. B. Telefonie und Videokonferenzsysteme).
+  - checkbox "Echtzeittext (RTT)"
+  - text: Echtzeittext (RTT) Echtzeittext, Englisch "real-time-text" (RTT), bezeichnet die unmittelbare Übertragung von einzelnen schriftlichen Zeichen. Empfänger von Echtzeittext können somit den Schreibprozess direkt mitverfolgen. Echtzeittext findet vor allem in Kommunikations- und Kollaborationslösungen Anwendung, z. B. in Form einer Live-Untertitelung.
+  - checkbox "Biometrie"
+  - text: Biometrie Biometrie ist die Verwendung von biologischen Merkmalen zur Benutzeridentifikation oder Steuerung, z. B. Fingerabdruck oder Gesichtserkennung.
+  - checkbox "Autorenwerkzeug"
+  - text: Autorenwerkzeug Ein Autorenwerkzeug ist jede Möglichkeit, Text in strukturierter Form zu erstellen oder zu bearbeiten, z. B. Textverarbeitungsprogramme, White Boards, aber auch Texteingabefelder mit Strukturierungsmöglichkeiten (z. B. Kommentarfunktion).
+  - heading "Zusätzliche Auswahlkriterien" [level=4]
+  - checkbox "Informativ"
+  - text: Informativ Informative Texte geben weiterführende Informationen und stellen keine prüfbaren Anforderungen dar.
+  - checkbox "Höchstmögliches Maß"
+  - text: "Höchstmögliches Maß Gemäß § 3 Absatz 4 BITV soll das höchstmögliche Maß an Barrierefreiheit für folgendes angewendet werden: zentrale Navigations- und Einstiegsangebote, Authentifizierungs-, Identifizierungs- und Zahlungsprozesse sowie Angebote mit Nutzerinteraktion, z. B. Formulare. Bei einer Auswahl dieses Filters werden Ihnen Anforderungen ausgegeben, die über die Mindestanforderungen der EN 301 549 (Version 3.2.1) hinausgehen."
+- button "Anforderungskatalog erstellen"

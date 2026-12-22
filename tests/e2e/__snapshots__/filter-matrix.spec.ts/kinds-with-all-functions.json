@@ -1,0 +1,35 @@
+{
+	"kind=web-site | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)",
+		"Fx-03 Reine Audio-Inhalte",
+		"Fx-04 Untertitel (aufgezeichnet)",
+		"Fx-11 Barrierefreie Inhalte erstellen",
+		"Fx-13 Ohne Anforderungstext"
+	],
+	"kind=documents | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-02 Kontrast (Minimum)"
+	],
+	"kind=software-open | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-01 Nicht-Text-Inhalt",
+		"Fx-11 Barrierefreie Inhalte erstellen"
+	],
+	"kind=software-closed | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-08 Audio-Bandbreite"
+	],
+	"kind=mobil-open | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-03 Reine Audio-Inhalte",
+		"Fx-04 Untertitel (aufgezeichnet)"
+	],
+	"kind=mobil-closed | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-10 Biometrie"
+	],
+	"kind=hardware | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-07 Hardware-Bedienelemente"
+	],
+	"kind=emergency-services | prop=basics+audio+video+zweiWege+rtt+biometric+authorTools": [
+		"Fx-08 Audio-Bandbreite",
+		"Fx-09 RTT-Kommunikation"
+	]
+}

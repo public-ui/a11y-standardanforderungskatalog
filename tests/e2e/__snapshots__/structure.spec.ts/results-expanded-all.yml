@@ -1,0 +1,210 @@
+- heading "Standardanforderungskatalog" [level=1]
+- group:
+  - strong: Erläuterungen zur Auswahl zur Verwendung des Anforderungskatalogs
+  - region "Erläuterungen zur Auswahl zur Verwendung des Anforderungskatalogs":
+    - paragraph: Auf dieser Seite finden Sie eine Liste von gesetzlich erforderlichen Barrierefreiheitsanforderungen, die gemäß Ihren Angaben zur Beschaffenheit der IT-Lösung auf der vorherigen Seite für Sie automatisch zusammengestellt wurde.
+    - paragraph:
+      - text: Ein Teil der Anforderungen verfügt über Umsetzungshilfen, welche sich nicht in der Urheberschaft des Portals befinden. Es handelt sich um externe Inhalte des World Wide Web Consortium (W3C), des BIT inklusiv-Netzwerks sowie des Kompetenzzentrums Barrierefreiheit Volmarstein (KBV). Die Nutzungsrechte durch das Portal Barrierefreiheit sind durch
+      - link "Lizenzbedingungen Öffnet in neuem Tab.":
+        - /url: https://www.w3.org/WAI/about/using-wai-material/
+        - text: Lizenzbedingungen
+        - img "Öffnet in neuem Tab.": 
+      - text: (W3C-Inhalte) bzw. einer schriftlichen Erlaubnis (BIT inklusiv-Netzwerk-Inhalte, KBV-Inhalte) gewährleistet.
+    - paragraph: Die gesamte Liste können Sie als HTML- oder CSV-Dokument exportieren, um den Anforderungskatalog weiterzuverwenden.
+- list "Aktionen auf der Ergebnisliste":
+  - listitem:
+    - button "Als HTML-Dokument herunterladen"
+  - listitem:
+    - button "Als CSV-Dokument herunterladen"
+- heading "Liste der Anforderungen" [level=2]
+- checkbox "Alle ausgeklappt" [checked]
+- text: Alle ausgeklappt
+- group:
+  - heading "Fx-01 Nicht-Text-Inhalt" [level=3]
+  - region "Fx-01 Nicht-Text-Inhalt":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: BITV 2.0 § 3 (Web)
+      - listitem: EN 9.1.1.1 (Web)
+      - listitem: EN 10.1.1.1 (Dokument)
+      - listitem: EN 11.1.1.1.1 (Software offen)
+      - listitem: WCAG 1.1.1 (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Alle Nicht-Text-Inhalte haben eine Textalternative.
+    - list:
+      - listitem: Bilder mit Alternativtext
+      - listitem: Grafiken mit Beschreibung
+    - paragraph:
+      - text: Siehe
+      - link "WCAG 1.1.1 Öffnet in neuem Tab.":
+        - /url: https://www.w3.org/WAI/WCAG21/Understanding/non-text-content
+        - text: WCAG 1.1.1
+        - img "Öffnet in neuem Tab.": 
+      - text: für non-text content.
+    - heading "Anmerkungen Abschnitt 9" [level=4]
+    - paragraph: Anmerkung zu Web-Inhalten.
+    - heading "Anmerkungen Abschnitt 10" [level=4]
+    - paragraph: Anmerkung zu Dokumenten.
+    - heading "Anmerkungen Abschnitt 11" [level=4]
+    - paragraph: Anmerkung zu Software.
+    - heading "Umsetzungshilfen" [level=4]
+    - list:
+      - listitem: Alternativtexte pflegen
+      - listitem: Dekorative Bilder auszeichnen
+    - paragraph:
+      - link "BIK BITV-Test Öffnet in neuem Tab.":
+        - /url: https://bitvtest.de
+        - text: BIK BITV-Test
+        - img "Öffnet in neuem Tab.": 
+- group:
+  - heading "Fx-02 Kontrast (Minimum)" [level=3]
+  - region "Fx-02 Kontrast (Minimum)":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 9.1.4.3 (Web, Dokument)
+      - listitem: WCAG 1.4.3 (AA)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Text hat ein Kontrastverhältnis von mindestens 4,5:1.
+- group:
+  - heading "Fx-03 Reine Audio-Inhalte" [level=3]
+  - region "Fx-03 Reine Audio-Inhalte":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 9.1.2.1 (Web)
+      - listitem: EN 11.1.2.1.1 (Mobile Anwendung offen)
+      - listitem: WCAG 1.2.1 (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Audio
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Für aufgezeichnete Audio-Inhalte gibt es eine Alternative.
+- group:
+  - heading "Fx-04 Untertitel (aufgezeichnet)" [level=3]
+  - region "Fx-04 Untertitel (aufgezeichnet)":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 9.1.2.2 (Web)
+      - listitem: EN 11.1.2.2 (Mobile Anwendung offen)
+      - listitem: WCAG 1.2.2 (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Video
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Aufgezeichnete Videos haben Untertitel.
+    - heading "Umsetzungshilfen" [level=4]
+    - paragraph: Untertitel synchron anbieten.
+- group:
+  - heading "Fx-05 Position (höchstmögliches Maß)" [level=3]
+  - region "Fx-05 Position (höchstmögliches Maß)":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 9.2.4.8 (Web)
+      - listitem: WCAG 2.4.8 (AAA)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+      - listitem: Höchstmögliches Maß Barrierefreiheit
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Informationen über die Position innerhalb einer Gruppe von Seiten sind verfügbar.
+- group:
+  - heading "Fx-06 Informativer Hinweis" [level=3]
+  - region "Fx-06 Informativer Hinweis":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 5.1.1 (Web, Dokument)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Informativ
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Informative Erläuterung ohne prüfbare Anforderung.
+- group:
+  - heading "Fx-07 Hardware-Bedienelemente" [level=3]
+  - region "Fx-07 Hardware-Bedienelemente":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 8.4.1 (Hardware)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Bedienelemente sind taktil erkennbar.
+- group:
+  - heading "Fx-08 Audio-Bandbreite" [level=3]
+  - region "Fx-08 Audio-Bandbreite":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 6.1 (Software geschl., Vermittlung/Notruf)
+      - listitem: WCAG - (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Zweiwege-Sprachkommunikation
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Zweiwege-Sprachkommunikation unterstützt eine Bandbreite von mindestens 7 kHz.
+- group:
+  - heading "Fx-09 RTT-Kommunikation" [level=3]
+  - region "Fx-09 RTT-Kommunikation":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 6.2.1.1 (Vermittlung/Notruf)
+      - listitem: WCAG - (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Echtzeittext (RTT)
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Echtzeittext kann gesendet und empfangen werden.
+- group:
+  - heading "Fx-10 Biometrie" [level=3]
+  - region "Fx-10 Biometrie":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 5.3 (Mobile Anwendung geschl.)
+      - listitem: WCAG - (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Biometrie
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Biometrische Identifikation ist nicht die einzige Methode.
+- group:
+  - heading "Fx-11 Barrierefreie Inhalte erstellen" [level=3]
+  - region "Fx-11 Barrierefreie Inhalte erstellen":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 11.8.2 (Web, Software offen)
+      - listitem: WCAG - (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Autorenwerkzeug
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Autorenwerkzeuge ermöglichen barrierefreie Inhalte.
+- group:
+  - heading "Fx-12 Dokumenttitel" [level=3]
+  - region "Fx-12 Dokumenttitel":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 10.2.4.2 (Dokument)
+      - listitem: WCAG 2.4.2 (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+      - listitem: Informativ
+    - heading "Anforderungsbeschreibung" [level=4]
+    - paragraph: Dokumente haben einen aussagekräftigen Titel.
+    - heading "Anmerkungen Abschnitt 10" [level=4]
+    - paragraph: Gilt auch für Office-Dokumente.
+- group:
+  - heading "Fx-13 Ohne Anforderungstext" [level=3]
+  - region "Fx-13 Ohne Anforderungstext":
+    - heading "Rechtsquelle" [level=4]
+    - list:
+      - listitem: EN 9.3.3.2 (Web)
+      - listitem: WCAG 3.3.2 (A)
+    - heading "Auswahlkriterien" [level=4]
+    - list:
+      - listitem: Basisfunktionalität
+- button "Zurück zur Auswahl"
