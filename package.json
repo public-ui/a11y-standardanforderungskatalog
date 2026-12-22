@@ -4,7 +4,7 @@
 	"description": "Standardanforderungskatalog für die Barrierefreiheit",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
-	"repository": "https://github.com/public-ui/standardanforderungskatalog",
+	"repository": "https://github.com/public-ui/a11y-standardanforderungskatalog",
 	"bugs": {
 		"url": "https://github.com/public-ui/kolibri/issues",
 		"email": "kolibri@itzbund.de"
@@ -76,7 +76,7 @@
 	},
 	"files": [
 		"dist",
-		"dist/assets/data/*.xlsx"
+		"!dist/config/katalog.xlsx"
 	],
 	"publishConfig": {
 		"registry": "https://npm.pkg.github.com"
