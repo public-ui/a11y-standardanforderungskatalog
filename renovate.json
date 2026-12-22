@@ -1,0 +1,93 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": ["config:recommended", "security:openssf-scorecard"],
+	"dependencyDashboard": {
+		"enabled": true,
+		"title": "🤖 Renovate Dependency Dashboard",
+		"osvVulnerabilitySummary": "all"
+	},
+	"semanticCommits": "enabled",
+	"semanticCommitType": "chore",
+	"semanticCommitScope": "deps",
+	"timezone": "Europe/Berlin",
+	"schedule": ["after 6pm", "before 6am"],
+	"labels": ["dependencies", "renovate"],
+	"rebaseWhen": "conflicted",
+	"prConcurrentLimit": 5,
+	"prHourlyLimit": 5,
+	"postUpdateOptions": ["pnpmDedupe"],
+	"platformAutomerge": true,
+	"automergeStrategy": "merge-commit",
+	"configMigration": true,
+	"baseBranchPatterns": ["develop"],
+	"minimumReleaseAge": "1 day",
+	"lockFileMaintenance": {
+		"enabled": true
+	},
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"labels": ["dependencies", "renovate", "security"],
+		"schedule": ["at any time"]
+	},
+	"osvVulnerabilityAlerts": true,
+	"packageRules": [
+		{
+			"description": "Automerge all non-major updates once the pipelines are green.",
+			"matchUpdateTypes": ["patch", "minor", "digest", "pin", "lockFileMaintenance"],
+			"automerge": true
+		},
+		{
+			"description": "Major updates require manual approval via the dependency dashboard.",
+			"matchUpdateTypes": ["major"],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "KoliBri: the packages pin each other exactly, so they always move together. pnpm-workspace.yaml exempts them from the minimum release age as well.",
+			"matchPackageNames": ["@public-ui/*"],
+			"groupName": "KoliBri",
+			"minimumReleaseAge": null
+		},
+		{
+			"description": "@public-ui/theme-kern pins the Fira Sans version exactly as a peer dependency — approve only together with a matching KoliBri update.",
+			"matchPackageNames": ["@fontsource/fira-sans"],
+			"dependencyDashboardApproval": true
+		},
+		{
+			"description": "Group GitHub Actions updates.",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch", "digest", "pin"],
+			"groupName": "github-actions",
+			"addLabels": ["github-actions"]
+		},
+		{
+			"description": "Group React and its types.",
+			"matchPackageNames": ["react", "react-dom", "@types/react", "@types/react-dom"],
+			"groupName": "React"
+		},
+		{
+			"description": "Group i18next and its React binding.",
+			"matchPackageNames": ["i18next", "react-i18next"],
+			"groupName": "i18next"
+		},
+		{
+			"description": "Group the ESLint toolchain.",
+			"matchPackageNames": ["eslint", "@eslint/*", "eslint-plugin-*", "typescript-eslint"],
+			"groupName": "ESLint"
+		},
+		{
+			"description": "Group the Stylelint toolchain.",
+			"matchPackageNames": ["stylelint", "stylelint-*"],
+			"groupName": "Stylelint"
+		},
+		{
+			"description": "Group Commitlint.",
+			"matchPackageNames": ["@commitlint/*"],
+			"groupName": "Commitlint"
+		},
+		{
+			"description": "Group the build tooling.",
+			"matchPackageNames": ["vite", "@vitejs/*", "unocss"],
+			"groupName": "Build tooling"
+		}
+	]
+}
