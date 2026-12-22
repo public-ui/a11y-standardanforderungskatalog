@@ -17,7 +17,7 @@
 		"build": "tsc && vite build",
 		"fetch:catalog": "curl --fail --silent --show-error --location --retry 3 --max-time 60 --output public/config/katalog.xlsx https://kolibri.bund.de/stdanfkat/current/config/katalog.xlsx",
 		"clean": "git clean -f -d -X",
-		"format": "prettier --check {src,tests}/**",
+		"format": "prettier --check \"{src,tests}/**\"",
 		"glossary": "node ./scripts/importGlossary.mts",
 		"kolibri:migrate": "kolibri migrate",
 		"lint": "eslint .",
@@ -26,6 +26,7 @@
 		"serve": "vite",
 		"start": "vite --open",
 		"test:e2e": "playwright test",
+		"test:e2e:docker": "PLAYWRIGHT_DOCKER=1 playwright test",
 		"typecheck": "tsc",
 		"unused": "knip",
 		"update": "ncu -t minor -u && ncu"
@@ -47,6 +48,7 @@
 		"read-excel-file": "9.3.30"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
 		"@eslint/js": "9.39.5",
 		"@playwright/test": "1.66.1",
 		"@types/markdown-it": "14.2.0",
