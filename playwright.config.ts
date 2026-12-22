@@ -13,7 +13,9 @@ export default defineConfig({
 	fullyParallel: true,
 	forbidOnly: !!process.env.CI,
 	reporter: [['list'], ['html', { open: 'never' }]],
-	snapshotPathTemplate: '{testDir}/__screenshots__/{arg}{ext}',
+	// Text-Snapshots (JSON, CSV, HTML, ARIA) je Testdatei, Screenshots gemeinsam unter __screenshots__.
+	snapshotPathTemplate: '{testDir}/__snapshots__/{testFilePath}/{arg}{ext}',
+	expect: { toHaveScreenshot: { pathTemplate: '{testDir}/__screenshots__/{arg}{ext}' } },
 	use: {
 		baseURL: `http://localhost:${PORT}`,
 		trace: 'retain-on-failure',

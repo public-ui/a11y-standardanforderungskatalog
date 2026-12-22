@@ -3,3 +3,6 @@
 *.sass
 *.scss
 *.png
+
+# Playwright-Text-Snapshots müssen byte-genau bleiben
+tests/e2e/__snapshots__/**

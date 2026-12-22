@@ -1,0 +1,22 @@
+﻿"Folgende Versionen liegen den hier genannten Anforderungen zugrunde:";"BITV 2.0, Stand Mai 2019";"EN 301 549, V. 3.2.1 (kurz EN)";"WCAG 2.1"
+"Quelle";"Portal Barrierefreiheit";"https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Webs/PB/DE/service/Standardanforderungskatalog/standardanforderungskatalog-node.html"
+"Titel";"Anforderung";"Konformitätsstufe";"WCAG-Kapitel";"Website/Webanwendung";"Dokument";"Software (offen)";"Software (geschlossen)";"Mobile Anwendung (offen)";"Mobile Anwendung (geschlossen)";"Hardware";"Vermittlungs-/Notrufdienst";"Basisfunktionalität";"Audio";"Video";"Zweiwege-Sprachkommunikation";"Echtzeittext (RTT)";"Biometrie";"Autorenwerkzeug";"Informativ";"Höchstmögliches Maß";"Anm. Abschnitt 9";"Anm. Abschnitt 10";"Anm. Abschnitt 11";"Umsetzungshilfen"
+"Fx-01 Nicht-Text-Inhalt";"Alle Nicht-Text-Inhalte haben eine Textalternative.
+- Bilder mit Alternativtext
+- Grafiken mit Beschreibung
+Siehe [WCAG 1.1.1](https://www.w3.org/WAI/WCAG21/Understanding/non-text-content) für <en>non-text content</en>.";"A";" 1.1.1";"EN 301 549 9.1.1.1
+BITV 2.0 § 3";"EN 301 549 10.1.1.1";"EN 301 549 11.1.1.1.1";;;;;;"⨯";;;;;;;;;"Anmerkung zu Web-Inhalten.";"Anmerkung zu Dokumenten.";"Anmerkung zu Software.";"1. Alternativtexte pflegen
+2. Dekorative Bilder auszeichnen
+[BIK BITV-Test](https://bitvtest.de)"
+"Fx-02 Kontrast (Minimum)";"Text hat ein Kontrastverhältnis von mindestens 4,5:1.";"AA";" 1.4.3";"EN 301 549 9.1.4.3";"EN 301 549 9.1.4.3";;;;;;;"⨯";;;;;;;;;;;;
+"Fx-03 Reine Audio-Inhalte";"Für aufgezeichnete Audio-Inhalte gibt es eine Alternative.";"A";" 1.2.1";"EN 301 549 9.1.2.1";;;;"EN 301 549 11.1.2.1.1";;;;;"⨯";;;;;;;;;;;
+"Fx-04 Untertitel (aufgezeichnet)";"Aufgezeichnete Videos haben Untertitel.";"A";" 1.2.2";"EN 301 549 9.1.2.2";;;;"EN 301 549 11.1.2.2";;;;;;"⨯";;;;;;;;;;"Untertitel synchron anbieten."
+"Fx-05 Position (höchstmögliches Maß)";"Informationen über die Position innerhalb einer Gruppe von Seiten sind verfügbar.";"AAA";" 2.4.8";"EN 301 549 9.2.4.8";;;;;;;;"⨯";;;;;;;;"⨯";;;;
+"Fx-06 Informativer Hinweis";"Informative Erläuterung ohne prüfbare Anforderung.";;" -";"EN 301 549 5.1.1";"EN 301 549 5.1.1";;;;;;;;;;;;;;"⨯";;;;;
+"Fx-07 Hardware-Bedienelemente";"Bedienelemente sind taktil erkennbar.";;" -";;;;;;;"EN 301 549 8.4.1";;"⨯";;;;;;;;;;;;
+"Fx-08 Audio-Bandbreite";"Zweiwege-Sprachkommunikation unterstützt eine Bandbreite von mindestens 7 kHz.";"A";" -";;;;"EN 301 549 6.1";;;;"EN 301 549 6.1";;;;"⨯";;;;;;;;;
+"Fx-09 RTT-Kommunikation";"Echtzeittext kann gesendet und empfangen werden.";"A";" -";;;;;;;;"EN 301 549 6.2.1.1";;;;;"⨯";;;;;;;;
+"Fx-10 Biometrie";"Biometrische Identifikation ist nicht die einzige Methode.";"A";" -";;;;;;"EN 301 549 5.3";;;;;;;;"⨯";;;;;;;
+"Fx-11 Barrierefreie Inhalte erstellen";"Autorenwerkzeuge ermöglichen barrierefreie Inhalte.";"A";" -";"EN 301 549 11.8.2";;"EN 301 549 11.8.2";;;;;;;;;;;;"⨯";;;;;;
+"Fx-12 Dokumenttitel";"Dokumente haben einen aussagekräftigen Titel.";"A";" 2.4.2";;"EN 301 549 10.2.4.2";;;;;;;"⨯";;;;;;;"⨯";;;"Gilt auch für Office-Dokumente.";;
+"Fx-13 Ohne Anforderungstext";;"A";" 3.3.2";"EN 301 549 9.3.3.2";;;;;;;;"⨯";;;;;;;;;;;;
