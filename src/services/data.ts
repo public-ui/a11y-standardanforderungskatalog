@@ -1,10 +1,24 @@
-import { getDataFromExcel } from '../components/fetch-excel';
 import { ConformityLevel, ConstantCols, Schema } from '../data/schema';
 
 type DataConfig = {
-	sheetName: string;
 	firstColHeader: string;
 	fixedCols: ConstantCols;
+};
+
+type Cell = string | number | boolean | null;
+
+/** Zeilen des Katalogs, erzeugt aus der Excel-Datei mit scripts/convertCatalog.mts. */
+const fetchCatalog = async (): Promise<Cell[][]> => {
+	try {
+		const response = await fetch('config/katalog.json');
+		if (!response.ok) {
+			throw new Error(`HTTP ${response.status}`);
+		}
+		return (await response.json()) as Cell[][];
+	} catch (e) {
+		console.error('config/katalog.json konnte nicht geladen werden.', e);
+		return [];
+	}
 };
 
 const levelRegex = new RegExp('^[A]{1,3}$');
@@ -26,7 +40,7 @@ export default class DataService {
 		const response = await fetch('config/data.json');
 		const dataConfig = (await response.json()) as DataConfig;
 
-		const data = await getDataFromExcel(dataConfig.sheetName);
+		const data = await fetchCatalog();
 
 		// eslint-disable-next-line no-var
 		for (var headerIndex = 0; headerIndex < data.length; headerIndex++) {

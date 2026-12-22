@@ -1,6 +1,6 @@
 import { expect, Locator, Page, test as base } from '@playwright/test';
 
-import { buildKatalogXlsx } from '../fixtures/katalog';
+import { katalogRows } from '../fixtures/katalog';
 
 /** Fester Zeitpunkt für reproduzierbare Dateinamen (Export) und Screenshots. */
 const FIXED_NOW = new Date('2026-03-15T10:30:00+01:00');
@@ -14,32 +14,14 @@ type Fixtures = {
 	app: AppPage;
 };
 
-type WorkerFixtures = {
-	katalogXlsx: Buffer;
-};
-
-export const test = base.extend<Fixtures, WorkerFixtures>({
+export const test = base.extend<Fixtures>({
 	locale: 'de-DE',
 	timezoneId: 'Europe/Berlin',
 	reducedMotion: 'reduce',
 
-	katalogXlsx: [
-		// eslint-disable-next-line no-empty-pattern -- Playwright verlangt die Objekt-Destrukturierung
-		async ({}, use) => {
-			await use(await buildKatalogXlsx());
-		},
-		{ scope: 'worker' },
-	],
-
-	page: async ({ page, katalogXlsx }, use) => {
+	page: async ({ page }, use) => {
 		await page.clock.setFixedTime(FIXED_NOW);
-		await page.route('**/config/katalog.xlsx', async (route) => {
-			await route.fulfill({
-				status: 200,
-				contentType: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-				body: katalogXlsx,
-			});
-		});
+		await page.route('**/config/katalog.json', (route) => route.fulfill({ json: katalogRows }));
 		await use(page);
 	},
 

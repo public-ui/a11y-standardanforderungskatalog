@@ -38,7 +38,7 @@ const router = createHashRouter([
 	},
 	{
 		path: '/results',
-		// Erst bei Bedarf laden: Das Lesen der Excel-Datei braucht die Startseite nicht.
+		// Erst bei Bedarf laden: Den Katalog braucht die Startseite nicht.
 		lazy: async () => {
 			const [{ Results }, { default: DataService }] = await Promise.all([import('./Results'), import('../services/data')]);
 			return {

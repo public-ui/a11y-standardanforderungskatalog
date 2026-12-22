@@ -1,15 +1,11 @@
 /**
- * Deterministische Test-Fixture für `config/katalog.xlsx`.
+ * Deterministische Test-Fixture für `config/katalog.json`.
  *
- * Die echte Katalog-Excel ist per .gitignore nicht im Repository. Diese Fixture bildet
- * dieselbe Struktur nach (Blatt "DATEN", Vorspann-Zeilen, Kopfzeile ab "Nr.", feste und
+ * Der echte Katalog ist per .gitignore nicht im Repository. Diese Fixture bildet
+ * dieselbe Struktur nach (Vorspann-Zeilen, Kopfzeile ab "Nr.", feste und
  * benutzerdefinierte Spalten gemäß public/config/*.json) und deckt gezielt die
  * Filter- und Darstellungsfälle der Anwendung ab.
  */
-import writeExcelFile from 'write-excel-file/node';
-
-const SHEET_NAME = 'DATEN';
-
 const HEADERS = [
 	'Nr.',
 	'Abschnitt',
@@ -201,9 +197,13 @@ const ROWS: FixtureRow[] = [
 	},
 ];
 
-export const buildKatalogXlsx = async (): Promise<Buffer> => {
-	const preamble = [[{ value: 'Standardanforderungskatalog Barrierefreiheit – Testdaten' }], [{ value: 'Stand: Fixture' }], [null]];
-	const header = HEADERS.map((value) => ({ value }));
-	const body = ROWS.map((row) => HEADERS.map((h) => (row[h] ? { value: row[h] } : null)));
-	return writeExcelFile([...preamble, header, ...body], { sheet: SHEET_NAME }).toBuffer();
-};
+const toRow = (...cells: string[]) => HEADERS.map((_, i) => cells[i] || null);
+
+/** Zeilen wie im Excel-Blatt, leere Zellen sind `null`. */
+export const katalogRows: (string | null)[][] = [
+	toRow('Standardanforderungskatalog Barrierefreiheit – Testdaten'),
+	toRow('Stand: Fixture'),
+	toRow(),
+	toRow(...HEADERS),
+	...ROWS.map((row) => HEADERS.map((header) => row[header] || null)),
+];

@@ -40,7 +40,7 @@ Voraussetzungen: Node.js 24 und pnpm (Version siehe `packageManager` in der `pac
 
 ```bash
 pnpm install
-pnpm fetch:catalog # aktuellen Katalog von kolibri.bund.de nach public/config laden
+pnpm fetch:catalog # aktuellen Katalog von kolibri.bund.de laden und nach public/config/katalog.json umwandeln
 pnpm start         # Entwicklungsserver
 pnpm build         # Build nach dist
 pnpm test:e2e      # Browsertests, siehe tests/README.md
@@ -90,7 +90,13 @@ Jede Version bekommt ein Git-Tag und ein GitHub-Release mit Release Notes. Es we
      --notes-file /tmp/release-notes.md --prerelease
    ```
 
-Die Anwendung liest den Katalog beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
+Die Anwendung liest den Katalog beim Aufruf aus `config/katalog.json`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
+
+Gepflegt wird der Katalog in Excel. Nach jeder Änderung die Datei umwandeln und die erzeugte JSON-Datei ausliefern:
+
+```bash
+pnpm convert:catalog katalog.xlsx katalog.json
+```
 
 ## Mitwirkung
 

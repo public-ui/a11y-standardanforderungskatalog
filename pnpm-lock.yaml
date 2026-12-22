@@ -212,9 +212,6 @@ importers:
       react-router-dom:
         specifier: 7.18.8
         version: 7.18.8(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      read-excel-file:
-        specifier: 9.3.30
-        version: 9.3.30
     devDependencies:
       '@axe-core/playwright':
         specifier: 4.14.1
@@ -270,6 +267,9 @@ importers:
       prettier:
         specifier: 3.10.3
         version: 3.10.3
+      read-excel-file:
+        specifier: 9.3.30
+        version: 9.3.30
       sass:
         specifier: 1.109.0
         version: 1.109.0
