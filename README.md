@@ -50,6 +50,8 @@ Zu jedem Pull Request aus diesem Repository entsteht eine Vorschau, der Link ste
 
 Jeder Pull Request durchläuft Format, ESLint, Stylelint, Knip, Build, Browsertests, Audit und CodeQL. Abhängigkeiten aktualisiert Renovate (`renovate.json`): Minor- und Patch-Updates werden bei grüner Pipeline automatisch übernommen, Major-Updates erst nach Freigabe im Dependency Dashboard.
 
+Der Build enthält nur, was die Anwendung verwendet: `vite/slim.ts` entfernt das Theme-CSS nicht genutzter KoliBri-Komponenten, nicht genutzte Icons und alle Schriftformate außer woff2. Der Bedarf wird bei jedem Build aus dem Code ermittelt.
+
 ## Mitwirkung
 
 Wir laden Entwickler:innen, Designer:innen und Interessierte dazu ein, zur Verbesserung der Barrierefreiheit von IT-Lösungen für öffentliche Stellen des Bundes beizutragen. Wenn Sie Vorschläge haben oder Fehler finden, reichen Sie bitte entsprechende Issues oder Pull Requests ein.

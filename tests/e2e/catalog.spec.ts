@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import writeExcelFile from 'write-excel-file/node';
 
 /** Der echte Katalog (config/katalog.xlsx) liegt nicht im Repository, daher wird er hier nachgebildet. */
@@ -23,6 +23,38 @@ const createCatalog = () => {
 	const data = [headers, ...rows].map((row) => row.map((value) => ({ value, type: String })));
 	return writeExcelFile(data, { sheet: 'DATEN' }).toBuffer();
 };
+
+/**
+ * Der Build enthält nur die verwendeten Icons (vite/slim.ts). Liefert die gerenderten Icons, die in ihrer Schrift fehlen:
+ * Der Browser zeichnet sie dann wie ein Zeichen, das es in keiner Schrift gibt.
+ */
+const findMissingIcons = (page: Page) =>
+	page.evaluate(async () => {
+		await document.fonts.ready;
+		const context = document.createElement('canvas').getContext('2d', { willReadFrequently: true })!;
+		const draw = (font: string, char: string) => {
+			context.clearRect(0, 0, 60, 60);
+			context.font = `40px ${font}`;
+			context.fillText(char, 5, 45);
+			return context.getImageData(0, 0, 60, 60).data.join();
+		};
+		const UNASSIGNED = '\uf7fe';
+		const rendered: string[] = [];
+		const missing = new Set<string>();
+		const visit = (root: Document | ShadowRoot) =>
+			root.querySelectorAll('*').forEach((element) => {
+				const { content, fontFamily } = getComputedStyle(element, '::before');
+				const name = /kolicon-\w[\w-]*/.exec(element.getAttribute('class') ?? '')?.[0];
+				if (name && content !== 'none') {
+					rendered.push(name);
+					const char = content.replace(/"/g, '');
+					if (draw(fontFamily, char) === draw(fontFamily, UNASSIGNED)) missing.add(name);
+				}
+				if (element.shadowRoot) visit(element.shadowRoot);
+			});
+		visit(document);
+		return { missing: [...missing], rendered: [...new Set(rendered)].sort() };
+	});
 
 test.beforeEach(async ({ page }) => {
 	const body = await createCatalog();
@@ -49,6 +81,21 @@ test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
 	await expect(icon('Website/Webanwendung')).toBeHidden();
 	await page.getByRole('checkbox', { name: 'Website/Webanwendung' }).check();
 	await expect(icon('Website/Webanwendung')).toBeVisible();
+});
+
+test('enthält alle verwendeten Icons', async ({ page }) => {
+	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
+	await expect(page.locator('kol-alert')).toBeVisible();
+	const start = await findMissingIcons(page);
+	expect(start.rendered).toEqual(['kolicon-alert-error', 'kolicon-check', 'kolicon-chevron-right', 'kolicon-cross', 'kolicon-kolibri']);
+	expect(start.missing).toEqual([]);
+
+	await page.goto('/#/results?kind=web-site&prop=basics');
+	await page.getByRole('checkbox', { name: 'Alle ausgeklappt' }).click();
+	await expect(page.getByText('Zweite Anforderung')).toBeVisible();
+	const results = await findMissingIcons(page);
+	expect(results.rendered).toEqual(expect.arrayContaining(['kolicon-chevron-down', 'kolicon-link-external']));
+	expect(results.missing).toEqual([]);
 });
 
 test('stellt aufeinanderfolgende Details untereinander dar', async ({ page }) => {
