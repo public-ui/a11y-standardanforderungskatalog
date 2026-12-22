@@ -65,11 +65,6 @@
 			"groupName": "React"
 		},
 		{
-			"description": "Group i18next and its React binding.",
-			"matchPackageNames": ["i18next", "react-i18next"],
-			"groupName": "i18next"
-		},
-		{
 			"description": "Group the ESLint toolchain.",
 			"matchPackageNames": ["eslint", "@eslint/*", "eslint-plugin-*", "typescript-eslint"],
 			"groupName": "ESLint"

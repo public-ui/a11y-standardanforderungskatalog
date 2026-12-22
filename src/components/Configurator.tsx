@@ -1,5 +1,4 @@
 import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router-dom';
 
 import { KolAlert, KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox, KolLink } from '@public-ui/react';
@@ -9,6 +8,7 @@ import configurationService from '../services/configuration';
 import { Introduction } from './Introduction';
 import { useTitle } from '../hooks/useTitle';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
+import { t } from '../services/i18n';
 
 type Error = {
 	cb: () => void;
@@ -17,7 +17,6 @@ type Error = {
 
 export const Configurator: FC = () => {
 	const [errors, setErrors] = React.useState<Error[]>([]);
-	const { t } = useTranslation();
 	const level = useHeadingLevel();
 	const navigate = useNavigate();
 	const [showExplanations, setShowExplanations] = React.useState(true);

@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import { createHashRouter, redirect, RouterProvider, type LoaderFunctionArgs } from 'react-router-dom';
 
 import { KolHeading, KolLink } from '@public-ui/react';
@@ -10,6 +9,7 @@ import { RequirenmentSetup } from '../data/setup';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
 import configurationService from '../services/configuration';
 import { Configurator } from './Configurator';
+import { t } from '../services/i18n';
 
 const scrollToTop = () => {
 	setTimeout(() => {
@@ -68,7 +68,6 @@ const router = createHashRouter([
 ]);
 
 export const App: FC = () => {
-	const { t } = useTranslation();
 	const level = useHeadingLevel();
 
 	return (
