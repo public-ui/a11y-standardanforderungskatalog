@@ -51,6 +51,27 @@ test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
 	await expect(icon('Website/Webanwendung')).toBeVisible();
 });
 
+test('stellt aufeinanderfolgende Details untereinander dar', async ({ page }) => {
+	await page.getByText('Anwendungsbeispiele', { exact: true }).click();
+	const [first, second] = [/^Beispiel 1/, /^Beispiel 2/].map((name) => page.getByText(name));
+	await expect(second).toBeVisible();
+	await expect.poll(async () => (await second.boundingBox())!.y - (await first.boundingBox())!.y).toBeGreaterThan(20);
+});
+
+test('richtet Checkboxen einer Zeile trotz unterschiedlich langer Hinweise aus', async ({ page }) => {
+	await page.getByRole('checkbox', { name: 'Erläuterungen zur Auswahl anzeigen' }).first().click();
+	await expect(page.getByText('Jede Art von Dokumenten')).toBeVisible();
+	// Bei 768px bricht „Mobile Anwendung (geschlossen)“ um.
+	await page.setViewportSize({ width: 768, height: 1000 });
+	for (const names of [
+		['Website/Webanwendung', 'Dokument'],
+		['Mobile Anwendung (offen)', 'Mobile Anwendung (geschlossen)'],
+	]) {
+		const [left, right] = names.map((name) => page.getByRole('checkbox', { name, exact: true }));
+		expect((await left.boundingBox())!.y).toBe((await right.boundingBox())!.y);
+	}
+});
+
 test('fokussiert nach dem Absenden den ersten Fehler und springt von dort zum Feld', async ({ page }) => {
 	await page.getByRole('checkbox', { name: 'Basisfunktionalität' }).uncheck();
 	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
@@ -71,6 +92,10 @@ test('filtert den Katalog, klappt Anforderungen auf und exportiert', async ({ pa
 
 	await page.getByRole('checkbox', { name: 'Alle ausgeklappt' }).click();
 	await expect(page.getByText('Zweite Anforderung')).toBeVisible();
+
+	// Ein Link im Fließtext darf die Zeile nicht höher machen als eine reine Textzeile (24px).
+	const paragraph = page.getByRole('paragraph').filter({ has: page.getByRole('link', { name: 'Link' }) });
+	await expect.poll(async () => (await paragraph.boundingBox())!.height).toBe(24);
 
 	for (const [name, extension] of [
 		['Als HTML-Dokument herunterladen', 'html'],
