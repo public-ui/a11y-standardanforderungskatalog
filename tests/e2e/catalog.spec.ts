@@ -175,3 +175,14 @@ test('richtet die Überschriften nach data-heading-level am Host-Knoten aus', as
 	await expect(page.getByRole('heading', { name: 'Funktionalitäten' })).toHaveCount(0);
 	await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
 });
+
+test('zeigt beim direkten Aufruf der Ergebnisliste die Treffer, auch wenn die Konfiguration langsam lädt', async ({ page }) => {
+	await page.goto('about:blank');
+	await page.route('**/config/kindOptions.json', async (route) => {
+		await new Promise((resolve) => setTimeout(resolve, 1500));
+		await route.continue();
+	});
+	await page.goto('/#/results?kind=web-site&prop=basics');
+	await expect(page.getByRole('heading', { name: 'Nur Web' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Web und Dokument' })).toBeVisible();
+});

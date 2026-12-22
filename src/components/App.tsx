@@ -8,6 +8,7 @@ import packageJson from '../../package.json';
 import { Catalog } from '../data/catalog';
 import { RequirenmentSetup } from '../data/setup';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
+import configurationService from '../services/configuration';
 import { Configurator } from './Configurator';
 
 const scrollToTop = () => {
@@ -47,7 +48,8 @@ const router = createHashRouter([
 					const q = url.searchParams;
 
 					const dataService = new DataService();
-					await dataService.loadData();
+					// Beim direkten Aufruf der Ergebnisliste startet der Loader, bevor die Konfiguration geladen ist.
+					await Promise.all([dataService.loadData(), configurationService.init()]);
 
 					scrollToTop();
 

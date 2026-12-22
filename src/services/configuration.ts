@@ -43,7 +43,10 @@ class ConfigurationService {
 		sessionStorage.setItem('solutionProperties', JSON.stringify(solutionProperties));
 	}
 
-	public init = () => Promise.all([this.loadSolutionProperties(), this.loadKindOptions()]);
+	private loading?: Promise<unknown>;
+
+	/** Lädt die Konfiguration einmal, weitere Aufrufe warten auf denselben Ladevorgang. */
+	public init = () => (this.loading ??= Promise.all([this.loadSolutionProperties(), this.loadKindOptions()]));
 
 	private async loadSolutionProperties() {
 		const response = await fetch('config/solutionProperties.json');
