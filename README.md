@@ -54,12 +54,43 @@ Der Build enthält nur, was die Anwendung verwendet: `vite/slim.ts` entfernt das
 
 ## Release
 
+Jede Version bekommt ein Git-Tag und ein GitHub-Release mit Release Notes. Es werden keine Artefakte gebaut oder angehängt und keine Pakete veröffentlicht. Das Quellcode-Archiv ergänzt GitHub selbst.
+
 1. `version` in der `package.json` erhöhen und nach `develop` mergen.
-2. Auf GitHub ein Release mit der Version als Tag veröffentlichen, zum Beispiel `2.0.0-beta.0`. Vorabversionen als „Pre-release“ markieren.
+2. Die gemergten Pull Requests als Rohfassung abrufen. `previous_tag_name` ist das letzte Tag:
 
-Der Workflow `release.yml` baut die Anwendung und veröffentlicht sie als `@public-ui/standardanforderungskatalog` in GitHub Packages, Vorabversionen unter dem Tag `next`. Zum Herunterladen ist ein GitHub-Token mit `read:packages` nötig.
+   ```bash
+   gh api repos/public-ui/a11y-standardanforderungskatalog/releases/generate-notes \
+     -f tag_name=2.0.0-beta.0 -f target_commitish=develop -f previous_tag_name=1.1 \
+     --jq .body > /tmp/release-notes.md
+   ```
 
-Das Paket enthält den fertigen Build unter `dist`, aber keinen Katalog. Die Anwendung liest ihn beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
+3. Daraus die Release Notes auf Deutsch schreiben. Oben stehen zwei bis drei Sätze dazu, was sich für Nutzer:innen ändert, darunter die Änderungen nach Themen, jeweils mit Link zum Pull Request:
+
+   ```markdown
+   Was sich für Nutzer:innen ändert, in zwei bis drei Sätzen.
+
+   ## Neues
+
+   - Änderung (#123)
+
+   ## Behobenes
+
+   - Änderung (#124)
+
+   ## Technisches
+
+   - Änderung (#125)
+   ```
+
+4. Das Release veröffentlichen, dabei entsteht auch das Tag. `--prerelease` nur bei Vorabversionen angeben:
+
+   ```bash
+   gh release create 2.0.0-beta.0 --target develop --title 2.0.0-beta.0 \
+     --notes-file /tmp/release-notes.md --prerelease
+   ```
+
+Die Anwendung liest den Katalog beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
 
 ## Mitwirkung
 
