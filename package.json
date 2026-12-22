@@ -1,6 +1,7 @@
 {
 	"name": "@public-ui/standardanforderungskatalog",
 	"version": "2.0.0-beta.0",
+	"private": true,
 	"description": "Standardanforderungskatalog für die Barrierefreiheit",
 	"license": "EUPL-1.2",
 	"homepage": "https://public-ui.github.io",
@@ -75,12 +76,5 @@
 		"unocss": "66.14.0",
 		"vite": "8.4.4",
 		"write-excel-file": "4.1.21"
-	},
-	"files": [
-		"dist",
-		"!dist/config/katalog.xlsx"
-	],
-	"publishConfig": {
-		"registry": "https://npm.pkg.github.com"
 	}
 }

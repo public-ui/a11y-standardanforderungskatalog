@@ -54,12 +54,26 @@ Der Build enthält nur, was die Anwendung verwendet: `vite/slim.ts` entfernt das
 
 ## Release
 
+Ein Release ist ein Git-Tag, die Release Notes stehen in der Tag-Nachricht. Es entstehen weder ein GitHub-Release noch ein Paket oder andere Artefakte.
+
 1. `version` in der `package.json` erhöhen und nach `develop` mergen.
-2. Auf GitHub ein Release mit der Version als Tag veröffentlichen, zum Beispiel `2.0.0-beta.0`. Vorabversionen als „Pre-release“ markieren.
+2. Release Notes aus den gemergten Pull Requests erzeugen und bei Bedarf überarbeiten. `previous_tag_name` ist das letzte Tag:
 
-Der Workflow `release.yml` baut die Anwendung und veröffentlicht sie als `@public-ui/standardanforderungskatalog` in GitHub Packages, Vorabversionen unter dem Tag `next`. Zum Herunterladen ist ein GitHub-Token mit `read:packages` nötig.
+   ```bash
+   gh api repos/public-ui/a11y-standardanforderungskatalog/releases/generate-notes \
+     -f tag_name=2.0.0-beta.0 -f target_commitish=develop -f previous_tag_name=1.1 \
+     --jq .body > /tmp/release-notes.md
+   ```
 
-Das Paket enthält den fertigen Build unter `dist`, aber keinen Katalog. Die Anwendung liest ihn beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
+3. Den Stand von `develop` mit den Notes taggen und das Tag pushen:
+
+   ```bash
+   git fetch origin
+   git tag -a 2.0.0-beta.0 origin/develop -F /tmp/release-notes.md --cleanup=whitespace
+   git push origin 2.0.0-beta.0
+   ```
+
+Die Anwendung liest den Katalog beim Aufruf aus `config/katalog.xlsx`, die Datei muss beim Ausliefern dort liegen. So lässt sich der Katalog ohne neues Release aktualisieren.
 
 ## Mitwirkung
 
