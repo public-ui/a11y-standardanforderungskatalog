@@ -33,6 +33,7 @@ Screenreader. Ändert eine Umstellung (z. B. KoliBri, Build) einen Snapshot, ist
 | `filter-matrix.spec.ts` | Angezeigte Anforderungen je Kombination aus Art und Eigenschaft (JSON)                                    |
 | `export.spec.ts`        | CSV- und HTML-Export: Dateiname und kompletter Dateiinhalt                                                |
 | `convert.spec.ts`       | Umwandlung der Katalog-Excel nach JSON (`scripts/convertCatalog.mts`)                                     |
+| `i18n.spec.ts`          | Texte aus `locales/de.json`: Platzhalter, fehlende Schlüssel, Textlisten                                  |
 | `structure.spec.ts`     | ARIA-Snapshots der Seiten, Fokus nach dem Laden, Tab-Reihenfolge                                          |
 | `visual.spec.ts`        | Ergebnisliste bei 1280, 768 und 320 Pixel Breite: axe und Bildvergleich, wie `form.spec.ts` beim Formular |
 

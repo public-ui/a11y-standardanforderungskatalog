@@ -1,5 +1,4 @@
 import { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 
 import { KolAccordion, KolHeading } from '@public-ui/react';
 
@@ -10,6 +9,7 @@ import configurationService from '../services/configuration';
 import { containsChapterNumber } from '../data/utils';
 import { MdText } from './MdText';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
+import { t } from '../services/i18n';
 
 const EN_Regex = /^EN\s\d{3}\s\d{3}/i;
 
@@ -39,7 +39,6 @@ type Props = {
 };
 
 export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandToggled }) => {
-	const { t } = useTranslation();
 	const level = useHeadingLevel();
 
 	const chapterGroups = Object.entries(configurationService.kindOptions)

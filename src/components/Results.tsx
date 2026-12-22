@@ -1,5 +1,4 @@
 import React, { FC } from 'react';
-import { useTranslation } from 'react-i18next';
 import { useLoaderData, useNavigate } from 'react-router-dom';
 
 import { KolButton, KolDetails, KolHeading, KolInputCheckbox } from '@public-ui/react';
@@ -8,8 +7,8 @@ import { Catalog } from '../data/catalog';
 import { ResultItem } from './ResultItem';
 import { MdText } from './MdText';
 import { useTitle } from '../hooks/useTitle';
-import { useTextList } from '../hooks/useTextList';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
+import { t, textList } from '../services/i18n';
 
 /** Erst beim Klick laden: Die Exporte bringen eigene Bibliotheken für Markdown und CSV mit. */
 const download = async (type: 'html' | 'csv', catalog: Catalog) => {
@@ -20,13 +19,11 @@ const download = async (type: 'html' | 'csv', catalog: Catalog) => {
 export const Results: FC = () => {
 	const { catalog } = useLoaderData<{ catalog: Catalog }>();
 
-	const { t } = useTranslation();
 	const level = useHeadingLevel();
 	const navigate = useNavigate();
 	const [showExplanations, setShowExplanations] = React.useState(true);
 	useTitle('Standardanforderungskatalog Anforderungsliste | BMI');
 
-	const textList = useTextList();
 	const description = textList('results.description.text');
 
 	const [expandStates, setExpandStates] = React.useState<boolean[]>(catalog.data.map(() => false));
