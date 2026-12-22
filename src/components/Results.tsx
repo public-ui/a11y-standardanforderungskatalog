@@ -37,10 +37,14 @@ export const Results: FC = () => {
 
 	return (
 		<>
-			<KolDetails _label={t('results.description.headline')} _open={showExplanations} _on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}>
+			<KolDetails
+				className="mb-4"
+				_label={t('results.description.headline')}
+				_open={showExplanations}
+				_on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}
+			>
 				<MdText textBlocks={description} />
 			</KolDetails>
-			<hr />
 			<ul className="flex flex-wrap gap-2 flex-justify-center list-none" aria-label={t('results.toolbar.desc')}>
 				<li className="p-0 m-0">
 					<KolButton className="w-full" _label={t('results.export.html')} _on={{ onClick: () => new HtmlExporter(catalog).download() }} />

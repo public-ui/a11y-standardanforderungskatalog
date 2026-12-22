@@ -37,10 +37,14 @@ export const Configurator: FC = () => {
 
 	return (
 		<>
-			<KolDetails _label={t('configurator.explanations')} _open={showExplanations} _on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}>
+			<KolDetails
+				className="mb-4"
+				_label={t('configurator.explanations')}
+				_open={showExplanations}
+				_on={{ onToggle: (_, o: boolean) => setShowExplanations(o) }}
+			>
 				<Introduction />
 			</KolDetails>
-			<hr />
 			<KolHeading _label={t('configurator.headline')} _level={level(1)}></KolHeading>
 			<KolForm
 				_requiredText={''}
@@ -113,7 +117,7 @@ export const Configurator: FC = () => {
 						/>
 						<fieldset className="m-0 p-0">
 							<legend className="m-0 px-0 py-2">{t('configurator.kind.hint')}</legend>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.entries(configurationService.kindOptions).map(([key, kind], index) => (
 									<div key={key}>
 										<KolInputCheckbox
@@ -145,7 +149,7 @@ export const Configurator: FC = () => {
 						<fieldset className="m-0 p-0">
 							<legend className="m-0 px-0 pt-4">{t('configurator.properties.hint')}</legend>
 							<KolHeading _label={t('configurator.properties.functions')} _level={level(3)}></KolHeading>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.getOwnPropertyNames(configurationService.solutionProperties)
 									.filter((key) => !configurationService.strictSolutionOptions.includes(key))
 									.map((key, index) => (
@@ -164,7 +168,7 @@ export const Configurator: FC = () => {
 									))}
 							</div>
 							<KolHeading _label={t('configurator.properties.additional')} _level={level(3)}></KolHeading>
-							<div className="grid sm:grid-cols-2 gap-4 mt-2 pl-1">
+							<div className="option-grid mt-2">
 								{Object.getOwnPropertyNames(configurationService.solutionProperties)
 									.filter((key) => configurationService.strictSolutionOptions.includes(key))
 									.map((key) => (
