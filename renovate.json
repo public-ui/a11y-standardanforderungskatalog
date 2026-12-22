@@ -80,11 +80,6 @@
 			"groupName": "Stylelint"
 		},
 		{
-			"description": "Group Commitlint.",
-			"matchPackageNames": ["@commitlint/*"],
-			"groupName": "Commitlint"
-		},
-		{
 			"description": "Group the build tooling.",
 			"matchPackageNames": ["vite", "@vitejs/*", "unocss"],
 			"groupName": "Build tooling"

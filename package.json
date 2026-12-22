@@ -21,7 +21,6 @@
 		"kolibri:migrate": "kolibri migrate",
 		"lint": "eslint .",
 		"lint:styles": "stylelint \"src/**/*.{css,scss}\"",
-		"prepare": "husky",
 		"preview": "vite preview",
 		"serve": "vite",
 		"start": "vite --open",
@@ -47,8 +46,6 @@
 		"read-excel-file": "9.3.30"
 	},
 	"devDependencies": {
-		"@commitlint/cli": "21.3.0",
-		"@commitlint/config-conventional": "21.3.0",
 		"@eslint/js": "9.39.5",
 		"@playwright/test": "1.66.1",
 		"@types/markdown-it": "14.2.0",
@@ -61,7 +58,6 @@
 		"eslint-plugin-no-loops": "0.4.0",
 		"eslint-plugin-react": "7.37.5",
 		"globals": "17.15.0",
-		"husky": "9.1.7",
 		"knip": "6.57.0",
 		"node-html-parser": "9.0.22",
 		"npm-check-updates": "23.1.1",
