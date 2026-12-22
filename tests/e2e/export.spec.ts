@@ -2,6 +2,7 @@ import { buffer } from 'node:stream/consumers';
 
 import { Download } from '@playwright/test';
 
+import { katalogRows } from './fixtures/katalog';
 import { AppPage, expect, test } from './support/test';
 
 /**
@@ -75,5 +76,24 @@ test.describe('Export', () => {
 		await expect(table.locator('tbody th')).toHaveText([/^Fx-01 Nicht-Text-Inhalt\s*$/, /^Fx-02 Kontrast \(Minimum\)\s*$/, /^Fx-13 Ohne Anforderungstext\s*$/]);
 		// "⨯" wird im HTML als "✔" dargestellt.
 		await expect(table.getByRole('row', { name: /Fx-02/ }).getByRole('cell', { name: '✔' }).first()).toBeVisible();
+	});
+
+	test('HTML-Export übernimmt kein HTML und keine fremden Link-Schemata aus dem Katalog', async ({ app, page }) => {
+		const headerIndex = katalogRows.findIndex((row) => row[0] === 'Nr.');
+		const headers = katalogRows[headerIndex];
+		const row = katalogRows[headerIndex + 1].map((cell, i) =>
+			headers[i] === 'Anforderung'
+				? '<img src=x onerror=alert(1)> <b>fett</b>\n[Skript](javascript:alert(1))\n[Attribut](https://example.org/"onclick="alert)'
+				: cell,
+		);
+		await page.route('**/config/katalog.json', (route) => route.fulfill({ json: [headers, row] }));
+		await app.gotoResults(SETUPS['web-doc-sw']);
+		const { content } = await download(app, 'Als HTML-Dokument herunterladen');
+
+		await page.setContent(content);
+		const cell = page.locator('tbody td').first();
+		await expect(cell).toContainText('<img src=x onerror=alert(1)> <b>fett</b>');
+		await expect(cell.locator('img, b, [onclick]')).toHaveCount(0);
+		await expect(cell.getByRole('link')).toHaveText(['Attribut']);
 	});
 });

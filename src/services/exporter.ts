@@ -1,11 +1,35 @@
 import { stringify } from 'csv-stringify/browser/esm/sync';
 
-import MarkdownIt from 'markdown-it';
 import { Catalog } from '../data/catalog';
 import { KindOption, SolutionPropertyConfiguration } from '../data/configuration';
 import configurationService from './configuration';
 import { containsChapterNumber } from '../data/utils';
 import { Schema } from '../data/schema';
+import { parseMarkdown, type Segment } from './markdown';
+
+/** Erzeugt DOM-Knoten statt HTML-Text: Inhalte des Katalogs können so kein HTML einschleusen. */
+const createElement = (tag: string, children: (Node | string)[], attributes: Record<string, string> = {}) => {
+	const element = document.createElement(tag);
+	Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, value));
+	element.append(...children);
+	return element;
+};
+
+const renderSegments = (segments: Segment[]) =>
+	segments.flatMap(({ lang, parts }) => {
+		const content = parts.map(({ text, href }) => (href ? createElement('a', [text], { href }) : text));
+		return lang ? [createElement('span', content, { lang })] : content;
+	});
+
+const renderMarkdown = (text: string) =>
+	parseMarkdown(text.split(/\r?\n/).filter((line) => line.trim() !== '')).map(({ type, items }) =>
+		type === 'p'
+			? createElement('p', renderSegments(items[0]))
+			: createElement(
+					type,
+					items.map((item) => createElement('li', renderSegments(item))),
+				),
+	);
 
 abstract class Exporter {
 	private readonly exportKinds = true;
@@ -235,8 +259,6 @@ export class HtmlExporter extends Exporter {
 	 * @param data the content data
 	 */
 	private createHtmlTable(headers: string[], data: string[][]): string {
-		const md: MarkdownIt = new MarkdownIt();
-
 		const container = document.createElement('div');
 
 		const header = document.createElement('h1');
@@ -279,7 +301,7 @@ export class HtmlExporter extends Exporter {
 					 * - Replace "x" with "✅" (U+2705) -> spricht "Markierungszeichen" (VoiceOver)
 					 * - Replace "x" with "ausgewählt", "zutreffend" o.ä.
 					 */
-					td.innerHTML = md.render(cell.trim().replace(/^⨯$/i, '✔'));
+					td.append(...renderMarkdown(cell.trim().replace(/^⨯$/i, '✔')));
 				}
 				tr.appendChild(td);
 			});
