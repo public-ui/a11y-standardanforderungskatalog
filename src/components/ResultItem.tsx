@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { KolAccordion, KolHeading } from '@public-ui/react';
@@ -9,6 +9,7 @@ import configurationService from '../services/configuration';
 
 import { containsChapterNumber } from '../data/utils';
 import { MdText } from './MdText';
+import { useHeadingLevel } from '../hooks/useHeadingLevel';
 
 const EN_Regex = /^EN\s\d{3}\s\d{3}/i;
 
@@ -39,6 +40,7 @@ type Props = {
 
 export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandToggled }) => {
 	const { t } = useTranslation();
+	const level = useHeadingLevel();
 
 	const chapterGroups = Object.entries(configurationService.kindOptions)
 		.filter(([key, kind]) => catalog.setup.kinds.indexOf(key) >= 0 && !!item.custom[kind.excelColHeader])
@@ -58,12 +60,12 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 		);
 
 	return (
-		<KolAccordion _label={item.title} _level={3} _open={expanded} _on={{ onClick: (_, expanded) => onExpandToggled(expanded) }}>
+		<KolAccordion _label={item.title} _level={level(2)} _open={expanded} _on={{ onClick: (_, expanded) => onExpandToggled(expanded) }}>
 			<div className="grid gap-2">
 				<div>
 					<div className={`grid grid-cols-2 gap-4`}>
 						<div>
-							<KolHeading _level={4} _label={t('results.requirement.kind')}></KolHeading>
+							<KolHeading _level={level(3)} _label={t('results.requirement.kind')}></KolHeading>
 							<ul>
 								{Object.entries(chapterGroups)
 									.sort((a, b) => compareChapterNumbers(a[0], b[0]))
@@ -78,7 +80,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 							</ul>
 						</div>
 						<div>
-							<KolHeading _level={4} _label={t('results.requirement.property')}></KolHeading>
+							<KolHeading _level={level(3)} _label={t('results.requirement.property')}></KolHeading>
 							<ul>
 								{Object.entries(configurationService.solutionProperties)
 									.filter(([_, entry]) => item.custom[entry.excelColHeader]?.toLowerCase() === 'x')
@@ -91,7 +93,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 				</div>
 				{item.requirement && (
 					<>
-						<KolHeading _level={4} _label={t('results.requirement.description')}></KolHeading>
+						<KolHeading _level={level(3)} _label={t('results.requirement.description')}></KolHeading>
 						<div>
 							<MdText textBlocks={item.requirement.split('\n')} />
 						</div>
@@ -99,7 +101,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 				)}
 				{item.noteCap09 && containsChapterNumber(Object.keys(chapterGroups), 9) && (
 					<>
-						<KolHeading _level={4} _label={t('results.requirement.note.cap09')}></KolHeading>
+						<KolHeading _level={level(3)} _label={t('results.requirement.note.cap09')}></KolHeading>
 						<div>
 							<MdText textBlocks={item.noteCap09.split('\n')} />
 						</div>
@@ -107,7 +109,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 				)}
 				{item.noteCap10 && containsChapterNumber(Object.keys(chapterGroups), 10) && (
 					<>
-						<KolHeading _level={4} _label={t('results.requirement.note.cap10')}></KolHeading>
+						<KolHeading _level={level(3)} _label={t('results.requirement.note.cap10')}></KolHeading>
 						<div>
 							<MdText textBlocks={item.noteCap10.split('\n')} />
 						</div>
@@ -115,7 +117,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 				)}
 				{item.noteCap11 && containsChapterNumber(Object.keys(chapterGroups), 11) && (
 					<>
-						<KolHeading _level={4} _label={t('results.requirement.note.cap11')}></KolHeading>
+						<KolHeading _level={level(3)} _label={t('results.requirement.note.cap11')}></KolHeading>
 						<div>
 							<MdText textBlocks={item.noteCap11.split('\n')} />
 						</div>
@@ -123,7 +125,7 @@ export const ResultItem: FC<Props> = ({ data: item, catalog, expanded, onExpandT
 				)}
 				{item.implementationAids && (
 					<>
-						<KolHeading _level={4} _label={t('results.requirement.implementationAids')}></KolHeading>
+						<KolHeading _level={level(3)} _label={t('results.requirement.implementationAids')}></KolHeading>
 						<div>
 							<MdText textBlocks={item.implementationAids.split('\n')} />
 						</div>

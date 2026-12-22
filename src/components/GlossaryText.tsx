@@ -1,4 +1,4 @@
-import React, { FC } from 'react';
+import { FC } from 'react';
 
 // import { KolAbbr } from '@public-ui/react';
 

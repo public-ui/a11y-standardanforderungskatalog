@@ -9,19 +9,20 @@ import { CsvExporter, HtmlExporter } from '../services/exporter';
 import { ResultItem } from './ResultItem';
 import { MdText } from './MdText';
 import { useTitle } from '../hooks/useTitle';
+import { useTextList } from '../hooks/useTextList';
+import { useHeadingLevel } from '../hooks/useHeadingLevel';
 
 export const Results: FC = () => {
-	const { catalog } = useLoaderData() as { catalog: Catalog };
+	const { catalog } = useLoaderData<{ catalog: Catalog }>();
 
 	const { t } = useTranslation();
+	const level = useHeadingLevel();
 	const navigate = useNavigate();
 	const [showExplanations, setShowExplanations] = React.useState(true);
 	useTitle('Standardanforderungskatalog Anforderungsliste | BMI');
 
-	let description: string[] = t('results.description.text', { returnObjects: true });
-	if (!Array.isArray(description)) {
-		description = [];
-	}
+	const textList = useTextList();
+	const description = textList('results.description.text');
 
 	const [expandStates, setExpandStates] = React.useState<boolean[]>(catalog.data.map(() => false));
 	const allExpandedState = React.useMemo(() => {
@@ -50,17 +51,17 @@ export const Results: FC = () => {
 			</ul>
 			<div className="flex flex-col gap-2">
 				<div className="flex flex-justify-between">
-					<KolHeading _label={t('results.requirementList')} _level={2} />
+					<KolHeading _label={t('results.requirementList')} _level={level(1)} />
 					<KolInputCheckbox
 						_label={t('results.toolbar.all-expanded')}
-						_variant="button"
+						_variant="switch"
 						_indeterminate={allExpandedState === null}
 						_checked={allExpandedState === true}
 						_value={'expanded'}
 						_icons={{
-							unchecked: 'codicon codicon-close',
-							checked: 'codicon codicon-check',
-							indeterminate: 'codicon codicon-chrome-minimize',
+							unchecked: 'kolicon kolicon-cross',
+							checked: 'kolicon kolicon-check',
+							indeterminate: 'kolicon kolicon-minus',
 						}}
 						_on={{
 							onChange: () => {
@@ -83,7 +84,7 @@ export const Results: FC = () => {
 					_label={t('results.back')}
 					_on={{
 						onClick: () =>
-							navigate({
+							void navigate({
 								pathname: '/',
 							}),
 					}}

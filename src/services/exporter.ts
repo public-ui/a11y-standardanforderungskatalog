@@ -158,7 +158,6 @@ export class CsvExporter extends Exporter {
 		this.startDownload(
 			new Blob([
 				'\ufeff',
-				// eslint-disable-next-line @typescript-eslint/no-unsafe-call
 				stringify([...metadata, headers, ...data], {
 					decodeStrings: true,
 					delimiter: ';',
