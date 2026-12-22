@@ -1,0 +1,105 @@
+import { expect, test } from '@playwright/test';
+import writeExcelFile from 'write-excel-file/node';
+
+/** Der echte Katalog (config/katalog.xlsx) liegt nicht im Repository, daher wird er hier nachgebildet. */
+const createCatalog = () => {
+	const headers = [
+		'Nr.',
+		'Abschnitt',
+		'Titel der Anforderung',
+		'Anforderung',
+		'WCAG-Abschnitt',
+		'A, AA, AAA',
+		'Umsetzungshilfe(n)',
+		'Website / Web-Anw.',
+		'Dokumente',
+		'Basic',
+	];
+	const rows = [
+		['1', '9.1.1', 'Nur Web', 'Text mit [Link](https://example.org)', '1.1.1', 'A', 'Hilfe', 'EN 301 549 9.1.1.1', '', 'x'],
+		['2', '9.1.2', 'Web und Dokument', 'Zweite Anforderung', '1.2.1', 'AA', 'Hilfe', 'EN 301 549 9.1.2.1', 'EN 301 549 10.1.2.1', 'x'],
+		['3', '10.1.3', 'Nur Dokument', 'Dritte Anforderung', '1.3.1', 'A', 'Hilfe', '', 'EN 301 549 10.1.3.1', 'x'],
+	];
+	const data = [headers, ...rows].map((row) => row.map((value) => ({ value, type: String })));
+	return writeExcelFile(data, { sheet: 'DATEN' }).toBuffer();
+};
+
+test.beforeEach(async ({ page }) => {
+	const body = await createCatalog();
+	await page.route('**/config/katalog.xlsx', (route) => route.fulfill({ body }));
+	await page.goto('/');
+});
+
+test('verwendet das KERN-Theme mit geladenen Schriften', async ({ page }) => {
+	const button = page.getByRole('button', { name: 'Anforderungskatalog erstellen' });
+	await expect(button).toBeVisible();
+	// Bundes Sans liefert das Portal, ohne sie greift Fira Sans.
+	await expect(button).toHaveCSS('font-family', /^"BundesSans Web", "Fira Sans", sans-serif$/);
+	await expect(page.getByText('Bitte wählen Sie mindestens eine der folgenden Arten aus.')).toHaveCSS(
+		'font-family',
+		/^"BundesSans Web", "Fira Sans", sans-serif$/,
+	);
+	const fonts = () => page.evaluate(() => [...document.fonts].filter((font) => font.status === 'loaded').map((font) => font.family.replace(/["']/g, '')));
+	await expect.poll(fonts).toEqual(expect.arrayContaining(['Fira Sans', 'material-symbols-subset']));
+});
+
+test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
+	const icon = (label: string) => page.locator('kol-input-checkbox', { hasText: label }).locator('.kol-checkbox__icon');
+	await expect(icon('Basisfunktionalität')).toBeVisible();
+	await expect(icon('Website/Webanwendung')).toBeHidden();
+	await page.getByRole('checkbox', { name: 'Website/Webanwendung' }).check();
+	await expect(icon('Website/Webanwendung')).toBeVisible();
+});
+
+test('fokussiert nach dem Absenden den ersten Fehler und springt von dort zum Feld', async ({ page }) => {
+	await page.getByRole('checkbox', { name: 'Basisfunktionalität' }).uncheck();
+	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
+	await expect(page.locator('kol-alert').getByRole('link')).toHaveCount(2);
+	await expect(page.getByRole('link', { name: 'Bitte wählen Sie mindestens eine Art aus.' })).toBeFocused();
+	await page.keyboard.press('Enter');
+	await expect(page.getByRole('checkbox', { name: 'Website/Webanwendung' })).toBeFocused();
+});
+
+test('filtert den Katalog, klappt Anforderungen auf und exportiert', async ({ page }) => {
+	await page.getByRole('checkbox', { name: 'Website/Webanwendung' }).check();
+	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
+
+	await expect(page).toHaveURL(/#\/results\?kind=web-site&prop=basics$/);
+	await expect(page.getByRole('heading', { name: 'Nur Web' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Web und Dokument' })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Nur Dokument' })).toHaveCount(0);
+
+	await page.getByRole('checkbox', { name: 'Alle ausgeklappt' }).click();
+	await expect(page.getByText('Zweite Anforderung')).toBeVisible();
+
+	for (const [name, extension] of [
+		['Als HTML-Dokument herunterladen', 'html'],
+		['Als CSV-Dokument herunterladen', 'csv'],
+	]) {
+		const download = page.waitForEvent('download');
+		await page.getByRole('button', { name }).click();
+		expect((await download).suggestedFilename()).toMatch(new RegExp(`_Standardanforderungskatalog_Barrierefreiheit_Web\\.${extension}$`));
+	}
+});
+
+test('richtet die Überschriften nach data-heading-level am Host-Knoten aus', async ({ page }) => {
+	await page.route(
+		(url) => url.pathname === '/',
+		async (route) => {
+			const response = await route.fetch();
+			const body = (await response.text()).replace(
+				'<div id="bmi-standardanforderungskatalog-app">',
+				'<div id="bmi-standardanforderungskatalog-app" data-heading-level="4">',
+			);
+			await route.fulfill({ response, body });
+		},
+	);
+	await page.goto('/');
+	await expect(page.getByRole('heading', { level: 4, name: 'Standardanforderungskatalog' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 5, name: 'Auswahl' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 6, name: 'Welche Art der IT-Lösung wird entwickelt oder angeschafft?' })).toBeVisible();
+	// 4 + 3 = 7 gibt es nicht: Der Text bleibt sichtbar, ist aber keine Überschrift.
+	await expect(page.getByText('Funktionalitäten', { exact: true })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Funktionalitäten' })).toHaveCount(0);
+	await expect(page.getByRole('heading', { level: 1 })).toHaveCount(0);
+});

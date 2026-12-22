@@ -17,6 +17,8 @@ npm-debug.log
 
 
 # Build and test tools
+/playwright-report/
+/test-results/
 *.zip
 /dist/
 

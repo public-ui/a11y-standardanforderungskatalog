@@ -2,7 +2,7 @@
 
 Dieses Git Repository enthält Ressourcen und Informationen im Zusammenhang mit der Barrierefreiheit für die öffentlichen Stellen des Bundes, speziell bezogen auf die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) und die Europäische Norm EN 301 549.
 
-Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert. 
+Der Standardanforderungskatalog wurde in der Zusammenarbeit des **Bundesministerium des Innern und für Heimat** (BMI), dem **LBIT Hessen** und dem **Informationstechnikzentrum Bund** (ITZBund) realisiert.
 
 ## Inhalte
 
@@ -25,6 +25,14 @@ Für die Maßnahmen der Dienstekonsolidierung wurde ein Standardanforderungskata
 ### 5. Webanwendung auf dem Portal Barrierefreiheit
 
 Der Standardanforderungskatalog Barrierefreiheit steht als Webanwendung auf dem Portal Barrierefreiheit zur Verfügung. Der Zugriff erfolgt über den folgenden Link: [https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog](https://www.barrierefreiheit-dienstekonsolidierung.bund.de/Standardanforderungskatalog)
+
+## Einbinden
+
+Die App rendert in den Knoten `<div id="bmi-standardanforderungskatalog-app">`. Mit `data-heading-level` legt die einbindende Seite fest, auf welcher Ebene (1–6) der App-Titel steht. Alle weiteren Überschriften der App folgen darunter. Was tiefer als Ebene 6 läge, erscheint als fetter Text ohne Überschrift, weil HTML nur h1 bis h6 kennt. Ohne Angabe steht der Titel auf Ebene 1.
+
+```html
+<div id="bmi-standardanforderungskatalog-app" data-heading-level="2"></div>
+```
 
 ## Mitwirkung
 
