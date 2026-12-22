@@ -44,6 +44,7 @@ Thumbs.db
 *.csv
 *.cvs
 *.xlsx
+/public/config/katalog.json
 *.pdf
 *.tgz
 /public/assets/**

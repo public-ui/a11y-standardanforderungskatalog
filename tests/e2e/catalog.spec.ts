@@ -1,7 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
-import writeExcelFile from 'write-excel-file/node';
 
-/** Der echte Katalog (config/katalog.xlsx) liegt nicht im Repository, daher wird er hier nachgebildet. */
+/** Der echte Katalog (config/katalog.json) liegt nicht im Repository, daher wird er hier nachgebildet. */
 const createCatalog = () => {
 	const headers = [
 		'Nr.',
@@ -20,8 +19,7 @@ const createCatalog = () => {
 		['2', '9.1.2', 'Web und Dokument', 'Zweite Anforderung', '1.2.1', 'AA', 'Hilfe', 'EN 301 549 9.1.2.1', 'EN 301 549 10.1.2.1', 'x'],
 		['3', '10.1.3', 'Nur Dokument', 'Dritte Anforderung', '1.3.1', 'A', 'Hilfe', '', 'EN 301 549 10.1.3.1', 'x'],
 	];
-	const data = [headers, ...rows].map((row) => row.map((value) => ({ value, type: String })));
-	return writeExcelFile(data, { sheet: 'DATEN' }).toBuffer();
+	return [headers, ...rows].map((row) => row.map((value) => value || null));
 };
 
 /**
@@ -57,8 +55,7 @@ const findMissingIcons = (page: Page) =>
 	});
 
 test.beforeEach(async ({ page }) => {
-	const body = await createCatalog();
-	await page.route('**/config/katalog.xlsx', (route) => route.fulfill({ body }));
+	await page.route('**/config/katalog.json', (route) => route.fulfill({ json: createCatalog() }));
 	await page.goto('/');
 });
 
