@@ -1,4 +1,4 @@
-# Barrierefreiheit-Dienstekonsolidierung / Standardanforderungskatalog
+# Barrierefreiheit-Dienstekonsolidierung / Standardanforderungskatalog 1
 
 Dieses Git Repository enthält Ressourcen und Informationen im Zusammenhang mit der Barrierefreiheit für die öffentlichen Stellen des Bundes, speziell bezogen auf die Barrierefreie-Informationstechnik-Verordnung (BITV 2.0) und die Europäische Norm EN 301 549.
 
