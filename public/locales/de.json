@@ -58,8 +58,6 @@
 			"hint": "Bitte wählen Sie mindestens eine der folgenden Eigenschaften aus."
 		},
 		"errors": {
-			"headline": "Hinweise zur Auswahl",
-			"description": "Bitte vervollständigen Sie Ihre Auswahl und klicken Sie anschließend erneut auf die Schaltfläche \"{{label}}\".",
 			"noKind": "Bitte wählen Sie mindestens eine Art aus.",
 			"noProperty": "Bitte wählen Sie mindestens eine Eigenschaft aus."
 		},

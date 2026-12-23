@@ -1,7 +1,8 @@
 import React, { FC } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-import { KolAlert, KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox, KolLink } from '@public-ui/react';
+import type { ErrorListPropType } from '@public-ui/components';
+import { KolButton, KolDetails, KolForm, KolHeading, KolInputCheckbox } from '@public-ui/react';
 
 import { RequirenmentSetup } from '../data/setup';
 import configurationService from '../services/configuration';
@@ -10,23 +11,19 @@ import { useTitle } from '../hooks/useTitle';
 import { useHeadingLevel } from '../hooks/useHeadingLevel';
 import { t } from '../services/i18n';
 
-type Error = {
-	cb: () => void;
-	msg: string;
-};
+/** Sprungziele der Fehlerliste: jeweils die erste Checkbox des Bereichs. */
+const FIRST_KIND_ID = 'standardanforderungskatalog-erste-art';
+const FIRST_PROPERTY_ID = 'standardanforderungskatalog-erste-eigenschaft';
 
 export const Configurator: FC = () => {
-	const [errors, setErrors] = React.useState<Error[]>([]);
+	const [errors, setErrors] = React.useState<ErrorListPropType[]>([]);
 	const level = useHeadingLevel();
 	const navigate = useNavigate();
 	const [showExplanations, setShowExplanations] = React.useState(true);
 	const [showKindHints, setShowKindHints] = React.useState(false);
 	const [showPropertyHints, setShowPropertyHints] = React.useState(false);
 
-	const refErrorBox = React.useRef<HTMLKolAlertElement>(null);
-	const refFirstErrorLink = React.useRef<HTMLKolLinkElement>(null);
-	const refFirstKindOption = React.useRef<HTMLKolInputCheckboxElement>(null);
-	const refFirstSolutionProperty = React.useRef<HTMLKolInputCheckboxElement>(null);
+	const refForm = React.useRef<HTMLKolFormElement>(null);
 
 	const setup = React.useMemo<RequirenmentSetup>(
 		() => new RequirenmentSetup(configurationService.lastKindOptionKeys, configurationService.lastSolutionProperties),
@@ -46,60 +43,30 @@ export const Configurator: FC = () => {
 			</KolDetails>
 			<KolHeading _label={t('configurator.headline')} _level={level(1)}></KolHeading>
 			<KolForm
+				ref={refForm}
+				_errorList={errors}
 				_requiredText={''}
 				_on={{
 					onSubmit: () => {
-						const errors: Error[] = [];
-						if (setup.kinds.length > 0 && Object.keys(setup.solutionProperties).length > 0) {
+						const errors: ErrorListPropType[] = [];
+						if (setup.kinds.length === 0) {
+							errors.push({ message: t('configurator.errors.noKind'), selector: `#${FIRST_KIND_ID}` });
+						}
+						if (Object.keys(setup.solutionProperties).length === 0) {
+							errors.push({ message: t('configurator.errors.noProperty'), selector: `#${FIRST_PROPERTY_ID}` });
+						}
+						setErrors(errors);
+						if (errors.length > 0) {
+							void refForm.current?.focusErrorList();
+						} else {
 							void navigate({
 								pathname: '/results',
 								search: setup.toQueryParams().toString(),
 							});
-						} else {
-							if (setup.kinds.length === 0) {
-								errors.push({
-									cb: () => void refFirstKindOption.current?.focus(),
-									msg: t('configurator.errors.noKind'),
-								});
-							}
-							if (Object.keys(setup.solutionProperties).length === 0) {
-								errors.push({
-									cb: () => void refFirstSolutionProperty.current?.focus(),
-									msg: t('configurator.errors.noProperty'),
-								});
-							}
-							const offset = 50;
-							setTimeout(() => {
-								window.scrollTo({
-									behavior: 'smooth',
-									left: 0,
-									top: (refErrorBox.current?.offsetTop ?? offset) - offset,
-								});
-								setTimeout(() => {
-									void refFirstErrorLink.current?.focus();
-								}, 500);
-							}, 500);
 						}
-						setErrors(errors);
 					},
 				}}
 			>
-				{errors.length > 0 && (
-					<KolAlert className="mt-4" ref={refErrorBox} _label={t('configurator.errors.headline')} _type="error" _variant="card" _level={level(2)}>
-						<p className="m-0">
-							{t('configurator.errors.description', {
-								label: t('configurator.submit'),
-							})}
-						</p>
-						<ul className="m-0 m-t-2">
-							{errors.map((error, index) => (
-								<li key={`error-${index}`}>
-									<KolLink ref={index === 0 ? refFirstErrorLink : undefined} _href="" _label={error.msg} _on={{ onClick: error.cb }} />
-								</li>
-							))}
-						</ul>
-					</KolAlert>
-				)}
 				<div className="grid gap-4">
 					<div className="multiple-choise">
 						<KolHeading _label={t('configurator.kind.headline')} _level={level(2)}></KolHeading>
@@ -120,7 +87,7 @@ export const Configurator: FC = () => {
 								{Object.entries(configurationService.kindOptions).map(([key, kind], index) => (
 									<div key={key}>
 										<KolInputCheckbox
-											ref={index === 0 ? refFirstKindOption : undefined}
+											id={index === 0 ? FIRST_KIND_ID : undefined}
 											_on={{ onChange: (_: any, value: unknown) => setup.toggleKind(key, value as boolean) }}
 											_checked={setup.kinds.includes(key)}
 											_label={kind.label}
@@ -154,7 +121,7 @@ export const Configurator: FC = () => {
 									.map((key, index) => (
 										<div key={key}>
 											<KolInputCheckbox
-												ref={index === 0 ? refFirstSolutionProperty : undefined}
+												id={index === 0 ? FIRST_PROPERTY_ID : undefined}
 												_on={{
 													onChange: (_event: any, value: unknown) => setup.toggleSolutionProperty(key, value as boolean),
 												}}

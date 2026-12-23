@@ -16,15 +16,15 @@
       - strong: Anwendungsbeispiele
 - heading "Auswahl" [level=2]
 - text: Fehler
-- heading "Hinweise zur Auswahl" [level=3]
-- paragraph: Bitte vervollständigen Sie Ihre Auswahl und klicken Sie anschließend erneut auf die Schaltfläche "Anforderungskatalog erstellen".
-- list:
-  - listitem:
-    - link "Bitte wählen Sie mindestens eine Art aus.":
-      - /url: javascript:void(0);
-  - listitem:
-    - link "Bitte wählen Sie mindestens eine Eigenschaft aus.":
-      - /url: javascript:void(0);
+- strong: "Bitte korrigieren Sie folgende Fehler:"
+- navigation "Fehlerliste":
+  - list:
+    - listitem:
+      - link "Bitte wählen Sie mindestens eine Art aus.":
+        - /url: javascript:void(0);
+    - listitem:
+      - link "Bitte wählen Sie mindestens eine Eigenschaft aus.":
+        - /url: javascript:void(0);
 - heading "Welche Art der IT-Lösung wird entwickelt oder angeschafft?" [level=3]
 - checkbox "Erläuterungen zur Auswahl anzeigen"
 - text: Erläuterungen zur Auswahl anzeigen

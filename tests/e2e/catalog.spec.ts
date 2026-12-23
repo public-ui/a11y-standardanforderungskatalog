@@ -82,7 +82,7 @@ test('zeigt nur in angehakten Checkboxen ein Symbol', async ({ page }) => {
 
 test('enthält alle verwendeten Icons', async ({ page }) => {
 	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
-	await expect(page.locator('kol-alert')).toBeVisible();
+	await expect(page.getByRole('navigation', { name: 'Fehlerliste' })).toBeVisible();
 	const start = await findMissingIcons(page);
 	expect(start.rendered).toEqual(['kolicon-alert-error', 'kolicon-check', 'kolicon-chevron-right', 'kolicon-cross', 'kolicon-kolibri']);
 	expect(start.missing).toEqual([]);
@@ -120,7 +120,7 @@ test('richtet Checkboxen einer Zeile trotz unterschiedlich langer Hinweise aus',
 test('fokussiert nach dem Absenden den ersten Fehler und springt von dort zum Feld', async ({ page }) => {
 	await page.getByRole('checkbox', { name: 'Basisfunktionalität' }).uncheck();
 	await page.getByRole('button', { name: 'Anforderungskatalog erstellen' }).click();
-	await expect(page.locator('kol-alert').getByRole('link')).toHaveCount(2);
+	await expect(page.getByRole('navigation', { name: 'Fehlerliste' }).getByRole('link')).toHaveCount(2);
 	await expect(page.getByRole('link', { name: 'Bitte wählen Sie mindestens eine Art aus.' })).toBeFocused();
 	await page.keyboard.press('Enter');
 	await expect(page.getByRole('checkbox', { name: 'Website/Webanwendung' })).toBeFocused();
