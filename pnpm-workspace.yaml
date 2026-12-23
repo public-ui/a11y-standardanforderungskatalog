@@ -3,3 +3,6 @@ allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - '@public-ui/*'
+overrides:
+  # html-react-parser 5 zieht das verwundbare domutils 3 (GHSA-42h4-gpjh-8xhf). Entfällt, sobald Stencil Version 6 verwendet.
+  '@stencil/react-output-target>html-react-parser': 6.1.13
