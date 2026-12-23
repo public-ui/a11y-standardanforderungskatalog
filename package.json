@@ -72,6 +72,6 @@
 		"typescript-eslint": "8.76.0",
 		"unocss": "66.14.0",
 		"vite": "8.4.5",
-		"write-excel-file": "4.1.21"
+		"write-excel-file": "4.1.23"
 	}
 }

@@ -289,8 +289,8 @@ importers:
         specifier: 8.4.5
         version: 8.4.5(@types/node@24.19.5)(jiti@2.7.0)(sass@1.109.0)(terser@5.51.4)(yaml@2.9.1)
       write-excel-file:
-        specifier: 4.1.21
-        version: 4.1.21(bare-buffer@3.7.4)
+        specifier: 4.1.23
+        version: 4.1.23(bare-buffer@3.7.4)
 
 packages:
 
@@ -3177,8 +3177,8 @@ packages:
     resolution: {integrity: sha512-U4x0Z6qFKcadZjc0HbSxzlWogppygs0U48mRNSaqdAiRBIuItvbiuZmG268SxwGcot8pkhuqNERfVrEcmmGtKg==}
     engines: {node: '>=12'}
 
-  write-excel-file@4.1.21:
-    resolution: {integrity: sha512-EEuv771yMAMnYAXlxwvD4iZQCStahLnyYc7cu2KG/r8iY8Vd6G8zSRmNK1Mmv00h9QP4bBtsHZZ8Sv0bQw6+ww==}
+  write-excel-file@4.1.23:
+    resolution: {integrity: sha512-VYEiR67txclobqW09uqQq7vL2JQfxgjCXnStnSWcTBHeslYjEoRpATpDCXQEoOy7Vd8e2aAr4ssMtfvCnaWawg==}
     engines: {node: '>=18'}
 
   write-file-atomic@8.0.0:
@@ -6181,7 +6181,7 @@ snapshots:
 
   worker-f@0.1.26: {}
 
-  write-excel-file@4.1.21(bare-buffer@3.7.4):
+  write-excel-file@4.1.23(bare-buffer@3.7.4):
     dependencies:
       archiver-node: 9.0.1(bare-buffer@3.7.4)
       fflate: 0.8.4
