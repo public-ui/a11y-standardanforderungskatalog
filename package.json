@@ -60,7 +60,7 @@
 		"eslint-plugin-react": "7.37.5",
 		"globals": "17.15.0",
 		"knip": "6.57.0",
-		"node-html-parser": "9.0.22",
+		"node-html-parser": "9.0.23",
 		"npm-check-updates": "23.1.1",
 		"prettier": "3.10.3",
 		"read-excel-file": "9.3.32",
