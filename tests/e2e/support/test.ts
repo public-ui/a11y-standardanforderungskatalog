@@ -124,8 +124,9 @@ export class AppPage {
 		await expect(checkbox).toBeChecked({ checked: !before });
 	}
 
+	/** Fehlerliste, die KolForm aus `_errorList` erzeugt. */
 	public get errorAlert(): Locator {
-		return this.page.locator('kol-alert');
+		return this.page.locator('kol-form .kol-form__alert');
 	}
 
 	// ---------- Ergebnisliste (Results) ----------
