@@ -34,7 +34,7 @@ const STATES: Record<string, (page: Page) => Promise<void>> = {
 	'fehler-art-und-eigenschaft': async (page) => {
 		await page.getByRole('checkbox', { name: 'Basisfunktionalität' }).uncheck();
 		await submitWithKeyboard(page);
-		await expect(page.locator('kol-alert').getByRole('link')).toHaveCount(2);
+		await expect(page.getByRole('navigation', { name: 'Fehlerliste' }).getByRole('link')).toHaveCount(2);
 	},
 };
 

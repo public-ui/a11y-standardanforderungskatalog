@@ -103,10 +103,7 @@ test.describe('Auswahlseite (Configurator)', () => {
 		await app.submitButton.click();
 
 		await expect(app.errorAlert).toBeVisible();
-		await expect(app.errorAlert).toContainText('Hinweise zur Auswahl');
-		await expect(app.errorAlert).toContainText(
-			'Bitte vervollständigen Sie Ihre Auswahl und klicken Sie anschließend erneut auf die Schaltfläche "Anforderungskatalog erstellen".',
-		);
+		await expect(app.errorAlert).toContainText('Bitte korrigieren Sie folgende Fehler:');
 		const errorLinks = app.errorAlert.getByRole('link');
 		await expect(errorLinks).toHaveCount(1);
 		await expect(errorLinks.first()).toHaveAccessibleName('Bitte wählen Sie mindestens eine Art aus.');
