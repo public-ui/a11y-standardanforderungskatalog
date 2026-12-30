@@ -56,7 +56,7 @@ export const Results: FC = () => {
 				</li>
 			</ul>
 			<div className="flex flex-col gap-2">
-				<div className="flex flex-justify-between">
+				<div className="flex flex-wrap flex-justify-between">
 					<KolHeading _label={t('results.requirementList')} _level={level(1)} />
 					<KolInputCheckbox
 						_label={t('results.toolbar.all-expanded')}
