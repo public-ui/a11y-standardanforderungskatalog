@@ -3,3 +3,6 @@ allowBuilds:
   esbuild: true
 minimumReleaseAgeExclude:
   - '@public-ui/*'
+# Schwachstellen in Abhängigkeiten von @stencil/react-output-target (über @public-ui/react). Entfernen, sobald KoliBri sie selbst auflöst.
+overrides:
+  'htmlparser2>domutils': ^4.1.0
