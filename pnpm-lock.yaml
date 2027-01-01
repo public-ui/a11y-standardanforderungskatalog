@@ -265,8 +265,8 @@ importers:
         specifier: 3.10.3
         version: 3.10.3
       read-excel-file:
-        specifier: 9.3.34
-        version: 9.3.34
+        specifier: 9.3.35
+        version: 9.3.35
       sass:
         specifier: 1.109.0
         version: 1.109.0
@@ -2711,8 +2711,8 @@ packages:
     resolution: {integrity: sha512-QNhWdt7nrgVWWQG58QuGsAR3jv3Hbe4mb4vz7w2csnHavciZJgda1CPNaldF6eVxv90ud3jUXpKlHL69gO38yw==}
     engines: {node: '>=0.10.0'}
 
-  read-excel-file@9.3.34:
-    resolution: {integrity: sha512-rPklhFxOEEf38bGYxABMo6vs9DaHFdFfxcC1z0NiPdo68hvPkD51ogSDU0BsP6gL5WTZF/SkBp5u7qOvxzDc1w==}
+  read-excel-file@9.3.35:
+    resolution: {integrity: sha512-IznZ7ouz29hNZ7QByODQGayJfnuJ7jDl+9H84QQt670wa8CAhjQPUBq/KJ6q3ToqcE/i3b1ZnrAp+mSh9orx4g==}
     engines: {node: '>=18'}
 
   readable-stream@4.8.0:
@@ -5518,7 +5518,7 @@ snapshots:
 
   react@19.3.1: {}
 
-  read-excel-file@9.3.34:
+  read-excel-file@9.3.35:
     dependencies:
       fflate: 0.8.4
       saxen: 12.1.0
